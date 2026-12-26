@@ -122,12 +122,14 @@ export default function CaseStudy() {
                   <span className="font-mono text-[12px] font-semibold" style={{ color: p.color }}>{num()}</span>
                   <h2 className="display mt-1 text-3xl text-ink">What it does</h2>
                 </div>
-                <p className="flex items-center gap-2 text-[13px] text-muted">
-                  <span className="rounded-md px-1.5 py-0.5 font-mono text-[10.5px] font-semibold" style={{ background: tint(18), color: strong }}>
-                    {p.features.addedLabel}
-                  </span>
-                  added in {p.features.addedLabel}
-                </p>
+                {p.features.addedLabel && (
+                  <p className="flex items-center gap-2 text-[13px] text-muted">
+                    <span className="rounded-md px-1.5 py-0.5 font-mono text-[10.5px] font-semibold" style={{ background: tint(18), color: strong }}>
+                      {p.features.addedLabel}
+                    </span>
+                    added in {p.features.addedLabel}
+                  </p>
+                )}
               </Reveal>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {p.features.groups.map((g, i) => (

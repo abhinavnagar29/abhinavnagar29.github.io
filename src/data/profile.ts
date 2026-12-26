@@ -41,23 +41,23 @@ export const skills: { group: string; items: string[]; evidence: string }[] = [
   },
   {
     group: "Databases",
-    items: ["PostgreSQL", "pgvector · HNSW", "Redis", "SQLite", "Indexing", "WAL & recovery"],
+    items: ["PostgreSQL", "pgvector · HNSW", "Redis", "SQLite", "Indexing", "Query processing", "WAL & recovery"],
     evidence: "FlexQL · OmniStream · LinkVault · Lazy Planner",
   },
   {
-    group: "Backend",
-    items: ["Node.js", "Express", "FastAPI", "Flask", "REST", "JWT · OAuth", "Redis Streams"],
+    group: "Web & backend",
+    items: ["React", "Node.js", "Express", "FastAPI", "Flask", "REST", "JWT · OAuth", "Redis Streams"],
     evidence: "OmniStream · LinkVault · Lazy Planner · SimNet",
   },
   {
     group: "Machine learning",
-    items: ["PyTorch", "Transformers", "scikit-learn", "LightGBM", "Two-tower retrieval", "Calibration"],
+    items: ["PyTorch", "Hugging Face Transformers", "scikit-learn", "LightGBM", "Two-tower retrieval", "Calibration"],
     evidence: "NewsGauge · DermaSense · OmniStream",
   },
   {
     group: "LLM engineering",
-    items: ["vLLM", "LangGraph", "LLM evaluation", "LLM-as-judge", "Paired bootstrap"],
-    evidence: "IndicLens · Lazy Planner",
+    items: ["vLLM", "LangGraph", "LLM evaluation", "LLM-as-judge", "RAG", "Paired bootstrap"],
+    evidence: "IndicLens · Lazy Planner · LinkVault",
   },
   {
     group: "Networking",
@@ -66,7 +66,7 @@ export const skills: { group: string; items: string[]; evidence: string }[] = [
   },
   {
     group: "Tooling",
-    items: ["Git", "GitHub Actions", "Docker", "pytest", "Jest", "SLURM", "CMake"],
+    items: ["Git", "GitHub Actions", "Docker", "pytest", "Jest", "SLURM", "CMake", "Postman", "Visual Studio", "Google Colab"],
     evidence: "CI in LinkVault, Lazy Planner and OmniStream; SLURM for IndicLens",
   },
 ];
@@ -92,15 +92,15 @@ export const otherExperience: { when: string; title: string; org: string; note?:
   },
   {
     when: "Aug – Nov 2026",
-    title: "Teaching Assistant, Programming & Data Structures Lab",
+    title: "Teaching Assistant, Programming & Data Structures Lab (CS19003)",
     org: "IIT Kharagpur",
-    note: "Guided 100+ students in coding, debugging and core data structures.",
+    note: "Mentored 100+ students in coding practice, debugging, problem-solving and core data structures.",
   },
   {
     when: "Jul 2022 – Jan 2023",
     title: "Technical Content Writer",
     org: "CoinGabbar",
-    note: "Wrote blogs and curated content on blockchain and cryptocurrencies.",
+    note: "Freelance. Wrote articles and curated content on blockchain, Web3 and cryptocurrencies for readers of all levels.",
   },
 ];
 
@@ -123,12 +123,14 @@ export const coursework = [
   "Natural Language Processing",
   "Machine Learning",
   "Algorithm Design & Analysis",
+  "Data Structures",
   "Operating Systems",
   "DBMS",
   "Computer Networks",
   "Internet Architecture & Protocols",
   "High Performance Computer Architecture",
   "Artificial Intelligence",
+  "Foundations of Computing Science",
 ];
 
 export const certifications = [

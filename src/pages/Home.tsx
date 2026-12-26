@@ -359,7 +359,7 @@ function Experience() {
               </div>
             ))}
           </div>
-          <h4 className="label mb-3 mt-8">Graduate coursework</h4>
+          <h4 className="label mb-3 mt-8">Coursework</h4>
           <ul className="flex flex-wrap gap-1.5">
             {coursework.map((c) => (
               <li key={c} className="rounded-full border border-line px-2.5 py-1 text-[12.5px] text-muted">{c}</li>

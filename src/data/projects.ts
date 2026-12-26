@@ -32,7 +32,7 @@ export type Project = {
   liveLabel?: string;
   metrics: { value: string; label: string }[];
   // Full feature list. `added` items get the `addedLabel` tag.
-  features?: { addedLabel: string; groups: { title: string; items: string[]; added?: string[] }[] };
+  features?: { addedLabel?: string; groups: { title: string; items: string[]; added?: string[] }[] };
   summary: string;
   problem: string;
   flowTitle: string;
@@ -67,6 +67,40 @@ export const projects: Project[] = [
       "An embedded SQL engine that also runs as a server. It supports CREATE, INSERT, SELECT, WHERE and INNER JOIN, persists to disk through a write-ahead log with snapshot checkpoints, and serves multiple clients over Unix sockets or TCP.",
     problem:
       "The assignment fixed a client API and a benchmark harness, then left the engine open. I used it to learn where a database actually spends its time: how rows are laid out in memory, what a durable write costs, and how much of the latency is protocol rather than query.",
+    features: {
+      groups: [
+        { title: "SQL engine", items: [
+          "CREATE, INSERT, SELECT, WHERE and INNER JOIN",
+          "Batched inserts of many rows in one statement",
+          "Clear errors for invalid SQL",
+        ] },
+        { title: "Storage", items: [
+          "Each row in one contiguous block",
+          "String pools instead of an allocation per value",
+          "Primary-key hash index, O(1) lookups on average",
+        ] },
+        { title: "Durability", items: [
+          "Write-ahead log for every write",
+          "Snapshot checkpoints that keep the log short",
+          "Crash recovery by loading the snapshot and replaying the log",
+        ] },
+        { title: "Networking", items: [
+          "Unix socket or TCP, detected automatically",
+          "Framed protocol of its own",
+          "poll() multiplexing for many clients at once",
+        ] },
+        { title: "Client API", items: [
+          "C/C++ API and an interactive client",
+          "One handle is safe to share between threads",
+          "Results streamed straight out, without an extra copy",
+        ] },
+        { title: "Speed", items: [
+          "Preallocation and an index built only when needed",
+          "SELECT results cached on client and server",
+          "Profile-guided and link-time optimisation",
+        ] },
+      ],
+    },
     flowTitle: "Request path, client to disk",
     flow: [
       { label: "Client API", note: "flexql_open / exec / close", parts: ["REPL client", "C/C++ programs"] },
@@ -106,6 +140,7 @@ export const projects: Project[] = [
     findings: [
       "Inserted 10,000,000 rows in 5,411 ms through the official benchmark harness (1,848,087 rows/s).",
       "All 22 benchmark unit tests pass, including join validation, empty results and rejection of invalid SQL.",
+      "The automated durability runs pass 21 out of 21, in-process and against the server.",
       "State survives a restart: WAL replay plus snapshot recovery are covered by the persistence tests.",
     ],
     limits: [
@@ -277,7 +312,7 @@ export const projects: Project[] = [
     stack: ["Python", "vLLM", "Hugging Face Transformers", "SLURM", "LLM-as-judge", "statsmodels", "pytest"],
     github: `${GH}/IndicLens`,
     metrics: [
-      { value: "4,869", label: "items from 31 source groups in the November 2026 build, in 20+ languages" },
+      { value: "4,869", label: "items from 31 source groups in the November 2026 build, in 25 languages" },
       { value: "9", label: "dimensions of cultural alignment, from festivals to family conflict" },
       { value: "27", label: "models registered in the engine, both global and Indian-built" },
     ],
@@ -299,12 +334,13 @@ export const projects: Project[] = [
         },
         {
           title: "Benchmark",
-          items: ["Cultural knowledge, language, law, medicine, bias and hate speech in one schema", "Every item keeps its source and language"],
+          items: ["Cultural knowledge, language, law, medicine, bias and hate speech in one schema", "Every item keeps its source and language", "An adapter per source brings every answer format to one zero-based index"],
           added: [
             "Grown from 1,990 to 4,869 items, and from 16 fields to 53",
             "266 new items on values, change, response choice and conflict",
             "Several regional answers kept for regional questions",
             "298 repeated questions removed",
+            "Structural checks passed by 4,480 multiple-choice and legal records",
           ],
         },
         {
@@ -337,9 +373,9 @@ export const projects: Project[] = [
         {
           title: "Statistics",
           items: [
-            "Paired bootstrap for model comparisons and rankings",
+            "Exact McNemar tests and paired bootstrap for model comparisons",
             "GEE and GLMM models for grouped questions",
-            "False-discovery-rate control across comparisons",
+            "Benjamini-Hochberg false-discovery control across comparisons",
             "Six checks on how the mix of questions affects a ranking",
             "Item diagnostics that point to suspicious questions",
             "A 12-step data check before any analysis",
@@ -443,6 +479,40 @@ export const projects: Project[] = [
       "Four architectures (IP, NDN, IP+SDN, NDN+SDN) run on the same topology, workload, link model, failure schedule and random seed, so any difference in the results comes from the architecture.",
     problem:
       "Comparisons between network architectures are easy to rig by accident: different delay models, a free controller, latency counted as hops. The goal was a comparison where the only thing that changes is the architecture being tested.",
+    features: {
+      groups: [
+        { title: "Four architectures", items: [
+          "IP and NDN forwarding",
+          "Distributed routing or a central SDN controller",
+          "The same topology, load, failures and seed for all four",
+        ] },
+        { title: "NDN data plane", items: [
+          "FIB, PIT and Content Store",
+          "Caching inside the network",
+          "Interest aggregation, so repeated requests share one fetch",
+        ] },
+        { title: "SDN control plane", items: [
+          "Dijkstra routing over links of different speeds",
+          "Over 70% lower route cost for the nodes that avoid slow links",
+          "Controller round-trip time is charged, not ignored",
+        ] },
+        { title: "Failures and load", items: [
+          "Link failures with measured reconvergence",
+          "Uniform, Zipf, bursty and shifting demand",
+          "Packet loss and queue limits",
+        ] },
+        { title: "Measurements", items: [
+          "Average, p95 and p99 latency",
+          "Round-trip time and queueing delay",
+          "Upstream transmissions and route cost",
+        ] },
+        { title: "Dashboard", items: [
+          "Flask app that runs simulations as background jobs",
+          "Topology drawn as SVG",
+          "Packet traces you can play back",
+        ] },
+      ],
+    },
     flowTitle: "What every run shares, and what it swaps",
     flow: [
       { label: "Workload", parts: ["uniform", "Zipf", "bursty · shifting"] },
@@ -489,7 +559,7 @@ export const projects: Project[] = [
     period: "Jan – Feb 2026 · v2 live since Dec 2026",
     context: "Began in Design Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal",
     featured: true,
-    stack: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Gemini API", "Google OAuth", "Cloudinary", "GitHub Actions"],
+    stack: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Gemini API", "Google OAuth", "JWT", "Cloudinary", "Vercel", "Render", "Neon", "GitHub Actions"],
     github: `${GH}/Linkvault`,
     live: "https://linkvault-alpha.vercel.app",
     liveLabel: "Try it live",
@@ -531,21 +601,21 @@ export const projects: Project[] = [
         {
           title: "Your account",
           items: ["My links page with a filter", "Links made before signing up can be moved into your account", "Password reset"],
-          added: ["Google sign-in", "Email confirmation", "Log out every other device"],
+          added: ["Google sign-in, protected by PKCE, state and nonce", "Email confirmation", "Log out every other device"],
         },
         {
           title: "Ask your documents",
           items: [],
           added: [
             "Questions answered from your own text, PDF and Word links",
-            "Search by meaning and by keyword, merged into one ranking",
+            "Search by meaning (pgvector) and by keyword, merged with reciprocal rank fusion",
             "Answers cite their sources, with page numbers for PDFs",
             "Password-protected and one-time links are never sent to the AI",
           ],
         },
         {
           title: "Security and cleanup",
-          items: ["Expired links and their files are removed automatically"],
+          items: ["Expired links and their files are removed automatically", "JWT-signed sessions and parameterized SQL throughout", "Soft deletion, so a removed link stops working at once"],
           added: [
             "Files are private and reached only through 5-minute signed URLs",
             "Limits on password guessing by address, account and link",
@@ -745,6 +815,35 @@ export const projects: Project[] = [
       "Several users edit their own copy of a document; edits are diffed, batched, broadcast through message queues and merged so that every replica converges to the same text.",
     problem:
       "Concurrent edits to the same line have to resolve the same way on every machine, without a central server and without blocking the editor.",
+    features: {
+      groups: [
+        { title: "Editing", items: [
+          "Each user edits their own copy",
+          "Changes found by the smallest differing span per line",
+          "Edits sent in batches of five, with pending ones kept",
+        ] },
+        { title: "Communication", items: [
+          "Users discover each other through POSIX shared memory",
+          "Updates travel through message queues",
+          "A detached listener thread receives them",
+        ] },
+        { title: "Lock-free core", items: [
+          "Ring buffer passes updates between threads without locks",
+          "The editor never waits for the network side",
+          "Written in C++17",
+        ] },
+        { title: "Conflict resolution", items: [
+          "Detects edits that overlap on the same line",
+          "Merges chained updates",
+          "Latest timestamp wins, then the smaller user ID",
+        ] },
+        { title: "Testing", items: [
+          "Several clients editing at once",
+          "Overlapping and chained edits",
+          "Every replica checked for the same final text",
+        ] },
+      ],
+    },
     flowTitle: "Edit to convergence",
     flow: [
       { label: "Local file", note: "polled for changes" },
