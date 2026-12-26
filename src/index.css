@@ -81,8 +81,15 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+  /* Menu links land with the heading 24px below the 64px nav bar. The sections
+     have 112px (144px from md) of top padding, hence the negative margins. */
   section[id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: -24px;
+  }
+  @media (width >= 48rem) {
+    section[id] {
+      scroll-margin-top: -56px;
+    }
   }
 }
 
