@@ -14,7 +14,7 @@ const facts = [
   { slug: "flexql", value: "1.85M", unit: "rows/s", label: "insert throughput in FlexQL, my C++ SQL engine" },
   { slug: "omnistream", value: "17×", unit: "faster", label: "p50 vector search after moving OmniStream to HNSW" },
   { slug: "lazy-planner", value: "80", unit: "tests", label: "guarding every calendar write in Lazy Planner" },
-  { slug: "indiclens", value: "4,869", unit: "items", label: "from 31 sources in IndicLens, my thesis benchmark" },
+  { slug: "indiclens", value: "4,869", unit: "items", label: "from 31 sources in the Nov 2026 build of IndicLens, my thesis" },
 ];
 
 const skillColors = ["#f59e0b", "#14b8a6", "#8b5cf6", "#3b82f6", "#f43f5e", "#d946ef", "#0ea5e9", "#84cc16"];

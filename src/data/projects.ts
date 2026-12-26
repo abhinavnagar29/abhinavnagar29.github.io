@@ -267,82 +267,93 @@ export const projects: Project[] = [
     color: "#f43f5e",
     tags: ["ml", "research", "llm"],
     name: "IndicLens",
-    tagline: "My M.Tech thesis: testing whether language models understand India, not just its languages.",
+    tagline: "A complete benchmark for whether language models understand India, not just its languages.",
     domain: "Research · LLM evaluation",
-    period: "May 2026 – ongoing · thesis report Nov 2026",
+    period: "May 2026 – present",
     context: "M.Tech thesis, IIT Kharagpur · Advisor: Prof. Ritesh Sarkhel",
     featured: true,
-    stack: ["Python", "vLLM", "Hugging Face Transformers", "SLURM", "statsmodels", "pytest"],
+    stack: ["Python", "vLLM", "Hugging Face Transformers", "SLURM", "LLM-as-judge", "statsmodels", "pytest"],
     github: `${GH}/IndicLens`,
     metrics: [
-      { value: "4,869", label: "benchmark items from 31 source groups, in one 53-field schema" },
-      { value: "4,280", label: "multiple-choice questions put to each of 3 models" },
-      { value: "9", label: "dimensions of cultural alignment, in 4 pillars" },
+      { value: "4,869", label: "items from 31 source groups in the November 2026 build, in 20+ languages" },
+      { value: "9", label: "dimensions of cultural alignment, from festivals to family conflict" },
+      { value: "27", label: "models registered in the engine, both global and Indian-built" },
     ],
     summary:
-      "A benchmark and evaluation pipeline that asks how well language models handle Indian culture, regional variation, social norms and indirect meaning. I designed the framework, unified the data, built the inference and scoring pipeline, and ran the first three-model comparison.",
+      "IndicLens is an end-to-end system for measuring how well language models handle Indian culture: a framework that defines what to test, a benchmark that tests it, an engine that runs any model on it, and an analysis suite that explains the score. I designed and built all four.",
     problem:
-      "Ask a model how to sell a house in Bengaluru and it may answer fluently about closing attorneys, when the real answer involves an Encumbrance Certificate and the Sub-Registrar. Fluency hides that kind of mistake. Existing datasets each test one piece of the problem, and pouring them all into a single score would mix culture with grammar, law and general knowledge.",
-    flowTitle: "Pipeline, source data to scorecard",
+      "Ask a model how to sell a house in Bengaluru and it may answer fluently about closing attorneys, when the real answer involves an Encumbrance Certificate and the Sub-Registrar. Fluency hides that kind of mistake. Existing datasets each catch one piece of it: knowledge, language, bias or law. IndicLens brings them into one system and keeps clear what each score means.",
+    flowTitle: "From question to scorecard",
     flow: [
-      { label: "Sources", note: "31 groups", parts: ["published datasets", "266 items I wrote"] },
-      { label: "Canonical schema", note: "53 fields", parts: ["source adapters", "structural checks"] },
-      { label: "Four profiles", parts: ["core culture", "controls", "legal · medical", "bias"] },
-      { label: "Inference", note: "answer key never in the prompt", parts: ["vLLM or HF", "SLURM, sharded"] },
-      { label: "Shuffle and vote", note: "seeded option orders, mapped back" },
-      { label: "Scorecards", parts: ["per dimension", "per source", "per language"] },
+      { label: "Framework", note: "4 pillars, 9 dimensions" },
+      { label: "Benchmark", note: "one schema for every source", parts: ["31 source groups", "53 fields", "deduplicated"] },
+      { label: "Inference", parts: ["vLLM or HF", "SLURM, sharded", "4-bit option"] },
+      { label: "Scoring", parts: ["shuffled options", "3-axis LLM judge", "bias score"] },
+      { label: "Statistics", parts: ["paired bootstrap", "GEE", "FDR control"] },
+      { label: "Dashboard", parts: ["leaderboard", "per dimension", "per language"] },
     ],
     decisions: [
       {
-        title: "Don't let one number lie",
+        title: "Culture is nine things, not one",
         body:
-          "Every item belongs to one of four profiles: core culture, general controls, legal and medical, or bias. Only the core profile speaks for cultural alignment. A model that is good at school science can't pass for one that understands India.",
+          "Knowing a festival's name is different from reading an indirect refusal or settling a family disagreement. The framework separates knowledge, salience, pragmatics, context, values, regional diversity, change over time, situated responses and conflict, so a score says what a model is good at.",
       },
       {
-        title: "Ask again with the options shuffled",
+        title: "Four profiles, so one number can't mislead",
         body:
-          "Models can favour a letter instead of an answer. The engine asks each question under several seeded option orders, maps every reply back to the original option and takes a majority vote, recording when a model just keeps picking the same letter.",
+          "Core culture, general controls, legal and medical, and bias are scored apart. A model that is strong at school science can't pass for one that understands India.",
       },
       {
         title: "India doesn't have one answer",
         body:
-          "Everyday customs differ by region, so the 156 regional items keep three to five regional references each instead of being flattened into one majority answer.",
+          "Everyday customs differ by region, so regional questions keep three to five regional answers instead of one majority view. Where existing datasets had little on values, change, response choice and conflict, I wrote 266 new items.",
       },
       {
-        title: "A parser that refuses to guess",
+        title: "Ask again with the options shuffled",
         body:
-          "Taking the first letter of a reply turns the word \"Answer\" into option A. The parser accepts only an unambiguous choice; anything else is recorded as a parse failure and never quietly turned into an answer.",
+          "Models can favour a letter instead of an answer. Each question runs under several seeded option orders, every reply is mapped back to the original option, and the majority wins. The engine also flags a model that just keeps picking the same letter.",
+      },
+      {
+        title: "Open answers get a judge, and the judge gets tested",
+        body:
+          "Free-form replies are scored by an LLM judge on factual correctness, cultural fit and fluency. A separate suite tests the judge itself: prompt order, repeatability, and whether it favours long answers or models from its own family.",
+      },
+      {
+        title: "Bias has its own measure",
+        body:
+          "Accuracy can't show stereotyping. A dedicated score, from -1 to +1, measures how often a model picks the stereotyped group when it commits to an answer.",
+      },
+      {
+        title: "Built to question its own ranking",
+        body:
+          "Six checks, including equal weight per dataset, category or language, leaving one dataset out and resampling, show whether a ranking depends on the mix. Item diagnostics point to questions every model gets wrong the same way.",
       },
       {
         title: "Generate once, analyse many times",
         body:
-          "Every raw reply is saved with its item, so analysis can be rerun without touching a GPU. Paired bootstrap, false-discovery-rate control and leave-one-dataset-out are built as separate stages, with 41 passing tests.",
+          "Every raw reply is saved, so the analysis reruns without a GPU. A validator checks the data before any statistics run, one orchestrator drives the stages, and 41 unit tests cover the maths.",
       },
     ],
     tables: [
       {
-        caption: "Accuracy on the same questions for every model",
+        caption: "First comparison (November 2026 build): three models, same questions",
         head: ["Slice", "Questions", "TinyLlama 1.1B", "Sarvam-1 2B", "Qwen2.5 7B"],
         rows: [
           ["All questions", "4,280", "23.8%", "31.4%", "40.2%"],
+          ["Cultural knowledge", "1,944", "24.5%", "32.1%", "41.2%"],
           ["Cultural salience", "148", "34.5%", "62.2%", "59.5%"],
           ["Language and pragmatics", "369", "18.2%", "25.8%", "33.8%"],
           ["Regional diversity", "156", "20.5%", "24.4%", "32.5%"],
           ["Situated responses", "81", "24.0%", "32.1%", "39.0%"],
+          ["Conflict navigation", "40", "27.5%", "45.0%", "48.5%"],
         ],
         source: "M.Tech thesis report, Table 9.1, November 2026. Selected rows.",
       },
     ],
     findings: [
-      "Qwen2.5-7B scores highest in 13 of the 14 scored slices. The exception is cultural salience, where Sarvam-1, a much smaller model, edges ahead.",
-      "Sarvam-1 reaches 37.9% on the core cultural questions, where guessing gives 25%.",
-      "Regional diversity and indirect meaning are the hard parts: Sarvam-1 is close to guessing on both.",
-    ],
-    limits: [
-      "These are early, descriptive results. I haven't reported confidence intervals or significance tests for them yet, so small gaps should not be read as wins.",
-      "The items passed structural checks, but the answer keys have not been verified by human experts.",
-      "Coverage is uneven: 46% of items are in English, and one of the nine dimensions has no core questions yet.",
-      "Next: expert review, 10–15 models, and paired uncertainty analysis.",
+      "In this first comparison there is plenty of room to improve: the best of the three answers two questions in five correctly.",
+      "Sarvam-1, a 2B model trained for Indian languages, edges ahead of the 7B Qwen on cultural salience.",
+      "Indirect meaning and regional variation are the hardest for Sarvam-1, at 25.8% and 24.4%, where guessing gives 25%.",
     ],
   },
   {

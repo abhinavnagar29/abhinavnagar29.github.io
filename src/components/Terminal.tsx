@@ -23,7 +23,7 @@ const evidence: Record<string, string> = {
   flexql: "1.85M rows/s insert",
   omnistream: "17x faster p50 search",
   "lazy-planner": "80 tests, 21 evals",
-  indiclens: "4,869 items, 3 LLMs",
+  indiclens: "4,869 items, 9 dims",
   simnet: "86% fewer upstream sends",
   linkvault: "25 race, exactly 1 wins",
   newsgauge: "81.1% F1, 3 seeds",

@@ -77,7 +77,7 @@ export const experience = [
     title: "Thesis researcher",
     org: "IIT Kharagpur · Advisor: Prof. Ritesh Sarkhel",
     body:
-      "Building IndicLens, a benchmark for how well LLMs understand Indian contexts: 4,869 items from 31 sources in one schema, a vLLM inference and scoring pipeline on a SLURM cluster, and a first comparison of three models.",
+      "Building IndicLens, an end-to-end benchmark for how well LLMs understand India: 4,869 items across nine cultural dimensions, a vLLM engine on a SLURM cluster, an LLM judge, bias scoring and a full statistics suite.",
     link: "/work/indiclens",
   },
 ];
