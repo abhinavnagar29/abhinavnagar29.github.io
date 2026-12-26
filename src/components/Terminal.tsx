@@ -382,10 +382,10 @@ export default function Terminal({
       return;
     }
     if (typed < INTRO.length) {
-      const t = setTimeout(() => setTyped((n) => n + 1), typed === 0 ? 700 : 18 + Math.random() * 26);
+      const t = setTimeout(() => setTyped((n) => n + 1), typed === 0 ? 900 : 70 + Math.random() * 55);
       return () => clearTimeout(t);
     }
-    const t = setTimeout(() => setTyped(-1), 220);
+    const t = setTimeout(() => setTyped(-1), 450);
     return () => clearTimeout(t);
   }, [typed, autoplay, run, push]);
 
@@ -453,6 +453,7 @@ export default function Terminal({
           className={`${height} overflow-y-auto px-4 pb-3 pt-3 font-mono text-[12px] leading-[1.65] md:text-[12.5px] [scrollbar-color:#3a3946_transparent] [scrollbar-width:thin]`}
           style={{ color: C.text }}
           onClick={() => {
+            if (typing) return setTyped(-1); // skip the intro
             if (!window.getSelection()?.toString()) inputRef.current?.focus({ preventScroll: true });
           }}
           aria-live="polite"
