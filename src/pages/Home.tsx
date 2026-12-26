@@ -400,7 +400,7 @@ function Contact() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href={`mailto:${profile.email}`}
-                className="display break-all text-2xl text-white underline decoration-[#ff5a36] decoration-2 underline-offset-[6px] transition-colors hover:text-[#ffcb6b] sm:text-3xl md:text-4xl"
+                className="display break-all text-[1.12rem] text-white underline decoration-[#ff5a36] decoration-2 underline-offset-[6px] transition-colors hover:text-[#ffcb6b] sm:text-3xl md:text-4xl"
               >
                 {profile.email}
               </a>

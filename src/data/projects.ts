@@ -388,7 +388,7 @@ export const projects: Project[] = [
     tagline: "Share files and text through links that expire, lock or self-destruct.",
     domain: "Full stack · Security",
     period: "Jan – Feb 2026 · v2 in Dec 2026",
-    context: "Design Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal · v2 built independently",
+    context: "Design Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal",
     featured: true,
     stack: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Cloudinary", "OAuth", "bcrypt"],
     github: `${GH}/Linkvault`,
