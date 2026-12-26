@@ -31,6 +31,8 @@ export type Project = {
   live?: string;
   liveLabel?: string;
   metrics: { value: string; label: string }[];
+  // Full feature list. `added` items get the `addedLabel` tag.
+  features?: { addedLabel: string; groups: { title: string; items: string[]; added?: string[] }[] };
   summary: string;
   problem: string;
   flowTitle: string;
@@ -283,6 +285,68 @@ export const projects: Project[] = [
       "IndicLens is an end-to-end system for measuring how well language models handle Indian culture: a framework that defines what to test, a benchmark that tests it, an engine that runs any model on it, and an analysis suite that explains the score. I designed and built all four.",
     problem:
       "Ask a model how to sell a house in Bengaluru and it may answer fluently about closing attorneys, when the real answer involves an Encumbrance Certificate and the Sub-Registrar. Fluency hides that kind of mistake. Existing datasets each catch one piece of it: knowledge, language, bias or law. IndicLens brings them into one system and keeps clear what each score means.",
+    features: {
+      addedLabel: "v20",
+      groups: [
+        {
+          title: "Framework",
+          items: [],
+          added: [
+            "Four pillars and nine dimensions of cultural alignment",
+            "Four lenses across them: evidence, fairness, individual agency and sensitivity to cues",
+            "Four profiles that keep culture, controls, law and medicine, and bias apart",
+          ],
+        },
+        {
+          title: "Benchmark",
+          items: ["Cultural knowledge, language, law, medicine, bias and hate speech in one schema", "Every item keeps its source and language"],
+          added: [
+            "Grown from 1,990 to 4,869 items, and from 16 fields to 53",
+            "266 new items on values, change, response choice and conflict",
+            "Several regional answers kept for regional questions",
+            "298 repeated questions removed",
+          ],
+        },
+        {
+          title: "Inference engine",
+          items: [
+            "27 registered models, global and Indian-built",
+            "vLLM for speed, Hugging Face as the fallback, 4-bit when memory is tight",
+            "Precision picked to suit the GPU, from the P100 up",
+            "Long runs split across SLURM jobs",
+          ],
+        },
+        {
+          title: "Fair scoring",
+          items: [
+            "The answer key never enters the prompt",
+            "Options shuffled between runs, then a majority vote",
+            "Flags models that favour one letter",
+            "Replies with no clear choice count as failures, not guesses",
+          ],
+          added: ["Saved replies can be rescored without running the model again"],
+        },
+        {
+          title: "Judge and bias",
+          items: [
+            "LLM judge scores facts, cultural fit and fluency from 1 to 5",
+            "Tests on the judge: prompt order, repeatability, length and family preference",
+            "Stereotype score from -1 to +1, adapted from BBQ",
+          ],
+        },
+        {
+          title: "Statistics",
+          items: [
+            "Paired bootstrap for model comparisons and rankings",
+            "GEE and GLMM models for grouped questions",
+            "False-discovery-rate control across comparisons",
+            "Six checks on how the mix of questions affects a ranking",
+            "Item diagnostics that point to suspicious questions",
+            "A 12-step data check before any analysis",
+          ],
+        },
+      ],
+    },
     flowTitle: "From question to scorecard",
     flow: [
       { label: "Framework", note: "4 pillars, 9 dimensions" },
@@ -435,9 +499,62 @@ export const projects: Project[] = [
       { value: "5 min", label: "life of a signed file URL, so files can't outlive their link" },
     ],
     summary:
-      "Paste text or upload a file, get a short link, and decide who can open it, how many times and until when. It began as a lab project. Version 2 is a rebuild for real users, with strict view limits, sharing by email, Google sign-in and questions answered from your own documents.",
+      "Paste text or drop in a file and get a short link that you control: how long it lives, how many times it opens, who can open it, and whether it erases itself after one read. It began as a lab project with passwords, expiry, one-time links, QR codes and highlighted code. Version 2 keeps all of that and adds strict limits, sharing with named people, Google sign-in and answers from your own documents.",
     problem:
       "Ten people open a link that allows nine, at the same moment. Most code reads the counter, sees room and lets all ten in. \"Opens once\" is a promise about secrets, so version 2 is built around keeping it when everyone clicks at once.",
+    features: {
+      addedLabel: "v2",
+      groups: [
+        {
+          title: "Share anything",
+          items: [
+            "Paste text or drag in a file, with or without an account",
+            "Short 10-character links, custom names and a QR code",
+            "Code is detected and coloured, and the reader can switch it off",
+          ],
+          added: ["Detection for 21 languages, with a manual choice"],
+        },
+        {
+          title: "Decide how it ends",
+          items: ["An expiry time on every link", "View limits", "One-time links that erase themselves when opened", "Delete at any moment"],
+          added: ["Choose what a view means: every open, each browser or each account"],
+        },
+        {
+          title: "Decide who gets in",
+          items: ["Passwords, stored as bcrypt hashes"],
+          added: [
+            "Share with named people, each with their own view limit and end date",
+            "Add, change or remove someone after the link is out",
+            "People who aren't invited never learn who is",
+          ],
+        },
+        {
+          title: "Your account",
+          items: ["My links page with a filter", "Links made before signing up can be moved into your account", "Password reset"],
+          added: ["Google sign-in", "Email confirmation", "Log out every other device"],
+        },
+        {
+          title: "Ask your documents",
+          items: [],
+          added: [
+            "Questions answered from your own text, PDF and Word links",
+            "Search by meaning and by keyword, merged into one ranking",
+            "Answers cite their sources, with page numbers for PDFs",
+            "Password-protected and one-time links are never sent to the AI",
+          ],
+        },
+        {
+          title: "Security and cleanup",
+          items: ["Expired links and their files are removed automatically"],
+          added: [
+            "Files are private and reached only through 5-minute signed URLs",
+            "Limits on password guessing by address, account and link",
+            "Protection against XSS, CSRF and forged sign-ins",
+            "Failed file deletions are retried until they succeed",
+          ],
+        },
+      ],
+    },
     flowTitle: "Opening a shared link",
     flow: [
       { label: "Visitor", note: "React on Vercel" },

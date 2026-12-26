@@ -115,6 +115,48 @@ export default function CaseStudy() {
             </Reveal>
           </Block>
 
+          {p.features && (
+            <section>
+              <Reveal className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <span className="font-mono text-[12px] font-semibold" style={{ color: p.color }}>{num()}</span>
+                  <h2 className="display mt-1 text-3xl text-ink">What it does</h2>
+                </div>
+                <p className="flex items-center gap-2 text-[13px] text-muted">
+                  <span className="rounded-md px-1.5 py-0.5 font-mono text-[10.5px] font-semibold" style={{ background: tint(18), color: strong }}>
+                    {p.features.addedLabel}
+                  </span>
+                  added in {p.features.addedLabel}
+                </p>
+              </Reveal>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {p.features.groups.map((g, i) => (
+                  <Reveal key={g.title} delay={i * 40} className="card rounded-2xl p-6">
+                    <h3 className="text-[17px] font-semibold text-ink">{g.title}</h3>
+                    <ul className="mt-4 space-y-2.5">
+                      {[...g.items.map((t) => ({ t, added: false })), ...(g.added ?? []).map((t) => ({ t, added: true }))].map(({ t, added }) => (
+                        <li key={t} className="flex gap-2.5 text-[14.5px] leading-snug text-muted">
+                          <span className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: p.color }} aria-hidden="true" />
+                          <span>
+                            {t}
+                            {added && (
+                              <span
+                                className="ml-1.5 inline-block rounded-md px-1.5 py-px align-[1px] font-mono text-[10px] font-semibold"
+                                style={{ background: tint(18), color: strong }}
+                              >
+                                {p.features!.addedLabel}
+                              </span>
+                            )}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section>
             <Reveal className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
