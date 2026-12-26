@@ -367,9 +367,23 @@ function Experience() {
             ))}
           </ul>
           <h4 className="label mb-3 mt-8">Certifications</h4>
-          <ul className="space-y-1.5 text-[14px] text-muted">
+          <ul className="space-y-3">
             {certifications.map((c) => (
-              <li key={c}>{c}</li>
+              <li key={c.file} className="text-[14px] leading-snug">
+                <p className="text-ink">{c.title}</p>
+                <p className="mt-0.5 text-[13px] text-muted">
+                  {c.issuer} · {c.when} ·{" "}
+                  <a
+                    href={c.file}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View certificate: ${c.title}`}
+                    className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-ink underline decoration-line-2 underline-offset-4 transition-colors hover:text-accent"
+                  >
+                    View certificate <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </p>
+              </li>
             ))}
           </ul>
         </Reveal>

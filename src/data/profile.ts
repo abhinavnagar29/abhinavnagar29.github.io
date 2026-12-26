@@ -133,6 +133,16 @@ export const coursework = [
 ];
 
 export const certifications = [
-  "BS in Data Science and Programming, Foundation Level — IIT Madras",
-  "AI A-Z 2026: Agentic AI, Gen AI & Prompt Engineering — Udemy",
+  {
+    title: "Foundational Level in Programming and Data Science",
+    issuer: "IIT Madras",
+    when: "May 2023",
+    file: "/certificates/iit-madras-foundational-level.pdf",
+  },
+  {
+    title: "AI A-Z 2026: Agentic AI, Gen AI, Prompt Engineering and RL",
+    issuer: "Udemy",
+    when: "Sep 2026",
+    file: "/certificates/udemy-ai-a-z-2026.pdf",
+  },
 ];
