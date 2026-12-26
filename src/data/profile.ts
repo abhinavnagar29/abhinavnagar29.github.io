@@ -81,12 +81,27 @@ export const experience = [
       "Building IndicLens, a benchmark and statistical evaluation pipeline for cultural alignment of LLMs in Indian contexts: dataset curation, multi-GPU inference on vLLM, and robustness analysis of the benchmark itself.",
     link: "/work/indiclens",
   },
+];
+
+// Shown as compact lines under the main entry. `starts` adds an "upcoming" tag until that date.
+export const otherExperience: { when: string; title: string; org: string; note?: string; starts?: string }[] = [
+  {
+    when: "Jan – May 2027",
+    title: "Teaching Assistant, Agentic AI",
+    org: "IIT Kharagpur",
+    starts: "2027-01-01",
+  },
   {
     when: "Aug – Nov 2026",
-    title: "Teaching Assistant",
-    org: "IIT Kharagpur · Programming & Data Structures Lab (CS19003)",
-    body:
-      "Guided 100+ students through lab sessions on coding practice, debugging and core data structures.",
+    title: "Teaching Assistant, Programming & Data Structures Lab",
+    org: "IIT Kharagpur",
+    note: "Guided 100+ students in coding, debugging and core data structures.",
+  },
+  {
+    when: "Jul 2022 – Jan 2023",
+    title: "Technical Content Writer",
+    org: "CoinGabbar",
+    note: "Wrote blogs and curated content on blockchain and cryptocurrencies.",
   },
 ];
 

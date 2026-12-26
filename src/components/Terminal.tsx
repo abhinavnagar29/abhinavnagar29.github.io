@@ -276,7 +276,7 @@ export default function Terminal({
           <div className="my-1 space-y-0.5">
             <p style={{ color: C.text }}>Abhinav Nagar · M.Tech CSE, IIT Kharagpur (2027)</p>
             <p style={{ color: C.dim }}>Software engineer: databases, backend systems, applied ML.</p>
-            <p style={{ color: C.dim }}>Thesis: IndicLens, cultural alignment of LLMs. TA for the PDS Lab.</p>
+            <p style={{ color: C.dim }}>Thesis: IndicLens, cultural alignment of LLMs.</p>
           </div>,
         );
         return;

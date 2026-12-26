@@ -6,7 +6,7 @@ import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
 import { Arrow, ArrowUpRight, Download, GitHub } from "../components/Icons";
 import { bySlug, featured, more, type Project } from "../data/projects";
-import { certifications, coursework, education, experience, principles, profile, skills } from "../data/profile";
+import { certifications, coursework, education, experience, otherExperience, principles, profile, skills } from "../data/profile";
 
 const tint = (c: string, pct = 14) => `color-mix(in oklab, ${c} ${pct}%, var(--panel))`;
 
@@ -326,6 +326,24 @@ function Experience() {
               </li>
             ))}
           </ol>
+
+          <h3 className="label mb-1 mt-9">Also</h3>
+          <ul className="divide-y divide-line">
+            {otherExperience.map((e) => (
+              <li key={e.title} className="py-3.5">
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <h4 className="text-[14.5px] font-medium text-ink">{e.title}</h4>
+                  <p className="shrink-0 font-mono text-[11.5px] text-dim">
+                    {e.when}
+                    {e.starts && new Date() < new Date(e.starts) && " · upcoming"}
+                  </p>
+                </div>
+                <p className="mt-0.5 text-[13.5px] leading-relaxed text-muted">
+                  {[e.org, e.note].filter(Boolean).join(" · ")}
+                </p>
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         <Reveal delay={80} className="card rounded-3xl p-7 md:p-9">
