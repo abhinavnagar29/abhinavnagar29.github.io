@@ -272,3 +272,15 @@
     animation: none !important;
   }
 }
+
+/* Logo cursor: blinks while the logo is hovered or focused. */
+@media (prefers-reduced-motion: no-preference) {
+  .group:is(:hover, :focus-visible) .logo-cursor {
+    animation: logo-blink 1s steps(1) infinite;
+  }
+}
+@keyframes logo-blink {
+  50% {
+    opacity: 0;
+  }
+}

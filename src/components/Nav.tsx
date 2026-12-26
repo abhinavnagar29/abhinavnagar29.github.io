@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { profile } from "../data/profile";
 import { Download } from "./Icons";
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -34,7 +35,7 @@ export default function Nav() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8" aria-label="Primary">
         <Link to="/" className="group flex items-center gap-2.5" aria-label="Abhinav Nagar, home">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink font-mono text-[12px] font-bold text-bg transition-transform group-hover:-rotate-6">an</span>
+          <Logo className="h-9 w-9 transition-transform group-hover:-rotate-6" />
           <span className="display text-[17px] text-ink">Abhinav Nagar</span>
         </Link>
 
