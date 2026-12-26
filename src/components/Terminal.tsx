@@ -302,10 +302,6 @@ export default function Terminal({
               <a className="underline" style={{ color: C.str }} href={`mailto:${profile.email}`}>{profile.email}</a>
             </p>
             <p>
-              <span style={{ color: C.dim }}>phone </span>
-              <a className="underline" style={{ color: C.str }} href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
-            </p>
-            <p>
               <span style={{ color: C.dim }}>location </span>
               {profile.location}
             </p>

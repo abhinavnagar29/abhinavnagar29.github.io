@@ -405,10 +405,9 @@ function Contact() {
   };
 
   const channels = [
-    { label: "Phone", href: `tel:${profile.phone.replace(/\s/g, "")}`, text: profile.phone, color: "#f59e0b", sameTab: true },
     { label: "GitHub", href: profile.github, text: "github.com/abhinavnagar29", color: "#8b5cf6" },
     ...(profile.linkedin
-      ? [{ label: "LinkedIn", href: profile.linkedin, text: profile.linkedin.replace(/^https?:\/\/(www\.)?/, ""), color: "#3b82f6" }]
+      ? [{ label: "LinkedIn", href: profile.linkedin, text: profile.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\//, ""), color: "#3b82f6" }]
       : []),
     { label: "Résumé", href: profile.resume, text: "One page, PDF", color: "#10b981", download: true },
   ];
@@ -449,7 +448,7 @@ function Contact() {
                 <li key={c.label}>
                   <a
                     href={c.href}
-                    {...("download" in c ? { download: true } : "sameTab" in c ? {} : { target: "_blank", rel: "noreferrer" })}
+                    {...("download" in c ? { download: true } : { target: "_blank", rel: "noreferrer" })}
                     className="group flex items-center justify-between rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10 transition-all hover:-translate-y-0.5 hover:bg-white/[0.1]"
                   >
                     <span className="flex items-center gap-3">

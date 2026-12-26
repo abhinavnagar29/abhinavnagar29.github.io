@@ -4,7 +4,6 @@ export const profile = {
   school: "M.Tech CSE, IIT Kharagpur",
   location: "Indore, Madhya Pradesh, India",
   email: "abhinavnagar2907@gmail.com",
-  phone: "+91 99078 40483",
   github: "https://github.com/abhinavnagar29",
   linkedin: "https://www.linkedin.com/in/abhinav-nagar-4426a7200",
   resume: "/Abhinav_Nagar_Resume.pdf",
