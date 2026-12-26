@@ -14,7 +14,7 @@ const facts = [
   { slug: "flexql", value: "1.85M", unit: "rows/s", label: "insert throughput in FlexQL, my C++ SQL engine" },
   { slug: "omnistream", value: "17×", unit: "faster", label: "p50 vector search after moving OmniStream to HNSW" },
   { slug: "lazy-planner", value: "80", unit: "tests", label: "guarding every calendar write in Lazy Planner" },
-  { slug: "indiclens", value: "35+", unit: "datasets", label: "unified into IndicLens, my thesis benchmark" },
+  { slug: "indiclens", value: "4,869", unit: "items", label: "from 31 sources in IndicLens, my thesis benchmark" },
 ];
 
 const skillColors = ["#f59e0b", "#14b8a6", "#8b5cf6", "#3b82f6", "#f43f5e", "#d946ef", "#0ea5e9", "#84cc16"];
@@ -77,8 +77,7 @@ function Hero() {
           <Reveal onLoad delay={180}>
             <p className="mt-7 max-w-xl text-[16.5px] leading-relaxed text-muted">
               M.Tech CSE at <span className="font-medium text-ink">IIT Kharagpur</span>, graduating 2027. I like the parts of a project
-              that have to be right: a write-ahead log that survives a crash, an agent that can't double-book your calendar, a
-              benchmark whose rankings still hold after a bootstrap.
+              that have to be right: a write-ahead log that survives a crash, an agent that can't double-book your calendar, a one-time link that opens exactly once.
             </p>
           </Reveal>
 

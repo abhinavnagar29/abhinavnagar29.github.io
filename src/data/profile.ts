@@ -56,7 +56,7 @@ export const skills: { group: string; items: string[]; evidence: string }[] = [
   },
   {
     group: "LLM engineering",
-    items: ["vLLM", "LangGraph", "LLM evaluation", "LLM-as-judge", "Bootstrap · IRT"],
+    items: ["vLLM", "LangGraph", "LLM evaluation", "LLM-as-judge", "Paired bootstrap"],
     evidence: "IndicLens · Lazy Planner",
   },
   {
@@ -67,7 +67,7 @@ export const skills: { group: string; items: string[]; evidence: string }[] = [
   {
     group: "Tooling",
     items: ["Git", "GitHub Actions", "Docker", "pytest", "Jest", "SLURM", "CMake"],
-    evidence: "CI in Lazy Planner and OmniStream; SLURM for IndicLens",
+    evidence: "CI in LinkVault, Lazy Planner and OmniStream; SLURM for IndicLens",
   },
 ];
 
@@ -77,7 +77,7 @@ export const experience = [
     title: "Thesis researcher",
     org: "IIT Kharagpur · Advisor: Prof. Ritesh Sarkhel",
     body:
-      "Building IndicLens, a benchmark and statistical evaluation pipeline for cultural alignment of LLMs in Indian contexts: dataset curation, multi-GPU inference on vLLM, and robustness analysis of the benchmark itself.",
+      "Building IndicLens, a benchmark for how well LLMs understand Indian contexts: 4,869 items from 31 sources in one schema, a vLLM inference and scoring pipeline on a SLURM cluster, and a first comparison of three models.",
     link: "/work/indiclens",
   },
 ];

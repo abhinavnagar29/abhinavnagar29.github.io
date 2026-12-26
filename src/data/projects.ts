@@ -267,59 +267,83 @@ export const projects: Project[] = [
     color: "#f43f5e",
     tags: ["ml", "research", "llm"],
     name: "IndicLens",
-    tagline: "My M.Tech thesis: a benchmark for how well language models understand Indian cultural context.",
+    tagline: "My M.Tech thesis: testing whether language models understand India, not just its languages.",
     domain: "Research · LLM evaluation",
-    period: "May 2026 – ongoing",
+    period: "May 2026 – ongoing · thesis report Nov 2026",
     context: "M.Tech thesis, IIT Kharagpur · Advisor: Prof. Ritesh Sarkhel",
     featured: true,
-    stack: ["Python", "vLLM", "Hugging Face Transformers", "SLURM", "statsmodels", "LLM-as-judge"],
+    stack: ["Python", "vLLM", "Hugging Face Transformers", "SLURM", "statsmodels", "pytest"],
     github: `${GH}/IndicLens`,
     metrics: [
-      { value: "35+", label: "source datasets mapped to one schema" },
-      { value: "20+", label: "languages covered" },
-      { value: "15+", label: "LLMs in the evaluation plan" },
+      { value: "4,869", label: "benchmark items from 31 source groups, in one 53-field schema" },
+      { value: "4,280", label: "multiple-choice questions put to each of 3 models" },
+      { value: "9", label: "dimensions of cultural alignment, in 4 pillars" },
     ],
     summary:
-      "A benchmark and evaluation pipeline for measuring cultural alignment of LLMs across Indian languages and contexts. The focus is measurement quality: whether a model ranking actually holds up under resampling and reweighting, and how uncertain it is.",
+      "A benchmark and evaluation pipeline that asks how well language models handle Indian culture, regional variation, social norms and indirect meaning. I designed the framework, unified the data, built the inference and scoring pipeline, and ran the first three-model comparison.",
     problem:
-      "Most cultural-alignment numbers are a single accuracy on a single mix of data. Change the mix and the ranking can change. I wanted a benchmark where every number comes with its uncertainty, and where you can check how much the conclusions depend on how the benchmark was assembled.",
-    flowTitle: "Pipeline, source data to claims",
+      "Ask a model how to sell a house in Bengaluru and it may answer fluently about closing attorneys, when the real answer involves an Encumbrance Certificate and the Sub-Registrar. Fluency hides that kind of mistake. Existing datasets each test one piece of the problem, and pouring them all into a single score would mix culture with grammar, law and general knowledge.",
+    flowTitle: "Pipeline, source data to scorecard",
     flow: [
-      { label: "Source datasets", note: "35+ sources" },
-      { label: "Mappers", parts: ["standardized schema", "provenance tracking", "automated validation"] },
-      { label: "Frozen benchmark", note: "hash-pinned before any model runs" },
-      { label: "Inference", parts: ["vLLM + HF fallback", "multi-GPU, SLURM", "batching · checkpointing"] },
-      { label: "Scoring", parts: ["exact-match tasks", "LLM-as-judge"] },
-      { label: "Statistics", parts: ["bootstrap CIs", "IRT · item diagnostics", "reweighting · leave-one-out"] },
+      { label: "Sources", note: "31 groups", parts: ["published datasets", "266 items I wrote"] },
+      { label: "Canonical schema", note: "53 fields", parts: ["source adapters", "structural checks"] },
+      { label: "Four profiles", parts: ["core culture", "controls", "legal · medical", "bias"] },
+      { label: "Inference", note: "answer key never in the prompt", parts: ["vLLM or HF", "SLURM, sharded"] },
+      { label: "Shuffle and vote", note: "seeded option orders, mapped back" },
+      { label: "Scorecards", parts: ["per dimension", "per source", "per language"] },
     ],
     decisions: [
       {
-        title: "Freeze first, measure second",
+        title: "Don't let one number lie",
         body:
-          "The benchmark file is hashed and pinned in the experiment spec, and method decisions were locked before running models. Results can't quietly steer the method after the fact.",
+          "Every item belongs to one of four profiles: core culture, general controls, legal and medical, or bias. Only the core profile speaks for cultural alignment. A model that is good at school science can't pass for one that understands India.",
       },
       {
-        title: "Uncertainty is part of the result",
+        title: "Ask again with the options shuffled",
         body:
-          "Comparisons use paired bootstrap confidence intervals and ranking uncertainty, with false-discovery-rate control across the many comparisons a benchmark invites.",
+          "Models can favour a letter instead of an answer. The engine asks each question under several seeded option orders, maps every reply back to the original option and takes a majority vote, recording when a model just keeps picking the same letter.",
       },
       {
-        title: "Test the benchmark, not just the models",
+        title: "India doesn't have one answer",
         body:
-          "Reweighting by dataset, category and language, leave-one-out analysis and resampling show whether a conclusion survives a different composition. Item diagnostics flag questions that don't discriminate.",
+          "Everyday customs differ by region, so the 156 regional items keep three to five regional references each instead of being flattened into one majority answer.",
       },
       {
-        title: "The judge is an instrument too",
+        title: "A parser that refuses to guess",
         body:
-          "Open-ended answers are scored by an LLM judge, so the judge's reliability is studied rather than assumed. Multiple-choice results are checked for position bias.",
+          "Taking the first letter of a reply turns the word \"Answer\" into option A. The parser accepts only an unambiguous choice; anything else is recorded as a parse failure and never quietly turned into an answer.",
       },
       {
-        title: "Inference that fits a shared cluster",
+        title: "Generate once, analyse many times",
         body:
-          "Inference runs on vLLM with a Hugging Face fallback, continuous batching, length-sorted batches and checkpointing, so long multi-model jobs resume instead of restarting.",
+          "Every raw reply is saved with its item, so analysis can be rerun without touching a GPU. Paired bootstrap, false-discovery-rate control and leave-one-dataset-out are built as separate stages, with 41 passing tests.",
       },
     ],
-    limits: ["Thesis in progress. Final results and the paper come after the full cluster runs."],
+    tables: [
+      {
+        caption: "Accuracy on the same questions for every model",
+        head: ["Slice", "Questions", "TinyLlama 1.1B", "Sarvam-1 2B", "Qwen2.5 7B"],
+        rows: [
+          ["All questions", "4,280", "23.8%", "31.4%", "40.2%"],
+          ["Cultural salience", "148", "34.5%", "62.2%", "59.5%"],
+          ["Language and pragmatics", "369", "18.2%", "25.8%", "33.8%"],
+          ["Regional diversity", "156", "20.5%", "24.4%", "32.5%"],
+          ["Situated responses", "81", "24.0%", "32.1%", "39.0%"],
+        ],
+        source: "M.Tech thesis report, Table 9.1, November 2026. Selected rows.",
+      },
+    ],
+    findings: [
+      "Qwen2.5-7B scores highest in 13 of the 14 scored slices. The exception is cultural salience, where Sarvam-1, a much smaller model, edges ahead.",
+      "Sarvam-1 reaches 37.9% on the core cultural questions, where guessing gives 25%.",
+      "Regional diversity and indirect meaning are the hard parts: Sarvam-1 is close to guessing on both.",
+    ],
+    limits: [
+      "These are early, descriptive results. I haven't reported confidence intervals or significance tests for them yet, so small gaps should not be read as wins.",
+      "The items passed structural checks, but the answer keys have not been verified by human experts.",
+      "Coverage is uneven: 46% of items are in English, and one of the nine dimensions has no core questions yet.",
+      "Next: expert review, 10–15 models, and paired uncertainty analysis.",
+    ],
   },
   {
     slug: "simnet",
@@ -385,63 +409,70 @@ export const projects: Project[] = [
     color: "#3b82f6",
     tags: ["web", "backend", "security"],
     name: "LinkVault",
-    tagline: "Share files and text through links that expire, lock or self-destruct.",
-    domain: "Full stack · Security",
-    period: "Jan – Feb 2026 · v2 in Dec 2026",
-    context: "Design Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal",
+    tagline: "Share files and text through links that keep their promises: nine views means nine.",
+    domain: "Full stack · Concurrency · Security",
+    period: "Jan – Feb 2026 · v2 live since Dec 2026",
+    context: "Began in Design Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal",
     featured: true,
-    stack: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Cloudinary", "OAuth", "bcrypt"],
+    stack: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Gemini API", "Google OAuth", "Cloudinary", "GitHub Actions"],
     github: `${GH}/Linkvault`,
     live: "https://linkvault-alpha.vercel.app",
     liveLabel: "Try it live",
     metrics: [
-      { value: "1", label: "transaction to check and count every open, so limits hold under load" },
-      { value: "5 min", label: "lifetime of each signed file URL" },
-      { value: "21", label: "languages recognised and coloured in shared code" },
+      { value: "25 → 1", label: "simultaneous opens of a one-time link, and exactly one gets in" },
+      { value: "103", label: "automated tests passing, including races and account takeover" },
+      { value: "5 min", label: "life of a signed file URL, so files can't outlive their link" },
     ],
     summary:
-      "Upload a file or paste text, get a short link, and decide how long it lives, whether it needs a password, who may open it and how many times. It began as a lab project; version 2 is a rebuild that is live for real use.",
+      "Paste text or upload a file, get a short link, and decide who can open it, how many times and until when. It began as a lab project. Version 2 is a rebuild for real users, with strict view limits, sharing by email, Google sign-in and questions answered from your own documents.",
     problem:
-      "If a link allows nine opens and ten people click at the same moment, exactly one of them has to be refused. Checking a counter and then updating it separately lets the tenth person through. Version 2 is built around getting that right.",
+      "Ten people open a link that allows nine, at the same moment. Most code reads the counter, sees room and lets all ten in. \"Opens once\" is a promise about secrets, so version 2 is built around keeping it when everyone clicks at once.",
     flowTitle: "Opening a shared link",
     flow: [
-      { label: "React client", note: "hosted on Vercel" },
-      { label: "Express API", note: "GET describes, POST opens", parts: ["session check", "rate limits"] },
-      { label: "Lock the link row", note: "SELECT … FOR UPDATE" },
+      { label: "Visitor", note: "React on Vercel" },
+      { label: "Express API", note: "GET describes, POST opens", parts: ["session", "rate limits"] },
+      { label: "Lock the link's row", note: "SELECT … FOR UPDATE" },
       { label: "Check and count", parts: ["expiry", "identity", "password", "places left"] },
       { label: "Commit", note: "or roll everything back" },
-      { label: "Deliver", parts: ["text", "private file, signed URL"] },
+      { label: "Deliver", parts: ["text", "private file"] },
     ],
     decisions: [
       {
-        title: "View limits that hold under a race",
+        title: "Nine places means nine people",
         body:
-          "Each open locks the link's row, checks the rules and counts, all in one Postgres transaction. The lock lives where the data lives, so it is released on commit or a crash. A Redis lock could expire mid-work and could not commit together with the count.",
+          "Each open locks the link's row, checks every rule and counts, all in one Postgres transaction. The tenth visitor waits, reads the updated count and is refused. A database constraint backs this up for links that count people. I skipped a Redis lock because it can expire mid-work and can't commit together with the count.",
       },
       {
-        title: "GET describes a link, POST opens it",
+        title: "Previews don't burn one-time links",
         body:
-          "Chat apps fetch links to build previews. If a GET counted as a view, pasting a one-time link into a chat would use it up before anyone read it.",
+          "Chat apps fetch every link you paste to build a preview. So GET only describes a link, and it takes a POST to open it. A one-time secret survives being pasted into a group chat.",
       },
       {
-        title: "Sessions that can be revoked",
+        title: "Shared with a person, not just an address",
         body:
-          "The login cookie is signed, but it points to a session row. Logging out or changing a password ends a session at once, which a JWT alone cannot do.",
+          "A link can be limited to named people, each with their own view limit and end date. They must confirm the email first, through Google or an emailed link; otherwise anyone could register your friend's address and walk in.",
       },
       {
-        title: "Sharing with specific people",
+        title: "Log out means logged out",
         body:
-          "A link can be limited to listed emails, each with its own view limit and end date. The visitor must log in with that address and it must be confirmed; otherwise anyone could register someone else's email and open the link.",
+          "The login cookie is signed but points to a session row. Logging out, changing a password or signing out other devices ends access at once, which a JWT alone can't do.",
       },
       {
-        title: "At most once, on purpose",
+        title: "Ask your documents, and only yours",
         body:
-          "A one-time link is erased as it is opened. If the network drops at that moment the content is lost, because showing a secret twice is the worse failure.",
+          "Owners can make a text, PDF or Word link searchable. Meaning and keyword search are merged, and the answer must cite the passages it used. The access rule sits inside the SQL query, so someone else's passage is never even a candidate.",
+      },
+      {
+        title: "Postgres instead of three more services",
+        body:
+          "The same database holds the data, the vectors and the background job queue. Deleting a link removes its embeddings in the same transaction, and jobs survive a restart without running Redis.",
       },
     ],
     findings: [
-      "Tests cover simultaneous opens, per-person limits, account-takeover attempts, session revocation and upgrading a v1 database.",
-      "Links can optionally be made searchable: questions are answered from the user's own active links, with the access filter inside the query.",
+      "Ten accounts racing for nine places: exactly nine get in, and the tenth leaves no trace in the database.",
+      "The same race with four tabs per person: each person either gets in on every tab or on none.",
+      "CI runs the backend tests against a real PostgreSQL server on every push.",
+      "Shared code is recognised and coloured in 21 languages.",
     ],
     limits: [
       "Files are limited to 10 MB and links to one month.",
