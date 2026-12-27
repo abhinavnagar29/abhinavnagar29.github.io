@@ -58,6 +58,8 @@ export const projects: Project[] = [
     featured: true,
     stack: ["C++17", "CMake", "POSIX sockets", "poll()", "WAL", "PGO / LTO"],
     github: `${GH}/FlexQL`,
+    live: "https://abhinavnagar29.github.io/flexql/",
+    liveLabel: "Run it in your browser",
     metrics: [
       { value: "1.85M", label: "rows/s insert throughput, 10M-row benchmark" },
       { value: "5.4 s", label: "to insert 10,000,000 rows" },

@@ -72,9 +72,11 @@ const urls = [
   ),
 ];
 
+urls.push(`${SITE}/flexql/`); // static demo in public/flexql
+
 writeFileSync("dist/404.html", put(shell, /<\/head>/, () => `  <meta name="robots" content="noindex" />\n  </head>`));
 writeFileSync(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`,
 );
-console.log(`prerendered ${urls.length} pages`);
+console.log(`wrote ${urls.length} sitemap entries`);

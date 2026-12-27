@@ -103,6 +103,12 @@ function Hero() {
             >
               <GitHub /> GitHub
             </a>
+            <a
+              href="/flexql/"
+              className="inline-flex items-center gap-2 px-2 py-3 text-sm text-muted transition-colors hover:text-ink"
+            >
+              <span className="font-mono text-[#c2410c] dark:text-[#ffb224]" aria-hidden="true">❯_</span> Try FlexQL
+            </a>
           </Reveal>
         </div>
 
