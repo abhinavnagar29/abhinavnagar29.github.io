@@ -21,7 +21,7 @@ const skillColors = ["#f59e0b", "#14b8a6", "#8b5cf6", "#3b82f6", "#f43f5e", "#d9
 
 export default function Home() {
   useEffect(() => {
-    document.title = "Abhinav Nagar — Software Engineer";
+    document.title = "Abhinav Nagar | Software Engineer, IIT Kharagpur";
   }, []);
 
   return (
@@ -63,7 +63,7 @@ function Hero() {
 
           <Reveal onLoad delay={80}>
             <h1 id="hero-title" className="display mt-7 text-[2.9rem] leading-[0.98] text-ink sm:text-[3.6rem] lg:text-[4.1rem]">
-              Hi, I'm Abhinav.
+              Hi, I'm <br />Abhinav Nagar.
               <span className="mt-3 block text-[0.54em] leading-[1.12] text-muted">
                 I build{" "}
                 <span className="mark text-ink" style={{ ["--c" as string]: "#f59e0b", animationDelay: "0.7s" }}>databases</span>,{" "}
