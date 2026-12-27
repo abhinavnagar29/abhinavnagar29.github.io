@@ -873,6 +873,7 @@ export const projects: Project[] = [
     name: "MyTerm",
     tagline: "A tabbed terminal emulator and shell for Linux, written in C on X11.",
     domain: "Systems · Linux",
+    period: "Sep – Oct 2025",
     featured: false,
     stack: ["C", "X11", "Cairo", "Pango", "fork / exec", "pipes"],
     github: `${GH}/MyTerm-Custom-Linux-Terminal-Emulator`,
