@@ -11,9 +11,9 @@ export default function NotFound() {
         <span className="text-accent">❯</span> SELECT * FROM pages WHERE path = '{location.pathname}';
       </p>
       <p className="mt-2 font-mono text-sm text-dim">(0 rows)</p>
-      <h1 className="display mt-10 text-6xl text-ink">Nothing here.</h1>
+      <h1 className="display mt-10 text-6xl text-ink">Page not found</h1>
       <Link to="/" className="mt-6 font-medium text-accent">
-        <span className="link-u">Back to the homepage</span>
+        <span className="link-u">Return to the homepage</span>
       </Link>
     </section>
   );

@@ -54,8 +54,8 @@ export default function TerminalModal() {
           aria-modal="true"
           aria-label="Terminal"
         >
-          <div className="rise w-full max-w-2xl">
-            <Terminal autoFocus onNavigate={() => setOpen(false)} height="h-[min(420px,55vh)]" title="abhinav@iitkgp: ~ (Esc to close)" />
+          <div className="rise w-full max-w-3xl">
+            <Terminal autoFocus onNavigate={() => setOpen(false)} height="h-[min(520px,62vh)]" title="abhinav@iitkgp: ~ (Esc to close)" />
           </div>
         </div>
       )}

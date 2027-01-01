@@ -51,7 +51,7 @@ export const projects: Project[] = [
     color: "#6366f1",
     tags: ["ai", "agents", "systems", "security", "cpp", "llm"],
     name: "Kaven",
-    tagline: "A personal AI that runs on my own laptop, with the agent loop, sandbox, evals and inference engine written by hand.",
+    tagline: "A local-first AI agent with a purpose-built execution loop, Linux sandbox, evaluation harness and C++ inference engine.",
     domain: "AI agents · Systems",
     period: "Dec 2026 – present",
     context: "Self-initiated",
@@ -59,47 +59,63 @@ export const projects: Project[] = [
     stack: ["Python", "C", "C++", "FastAPI", "PostgreSQL", "llama.cpp", "Landlock", "seccomp", "AVX2", "Docker", "GitHub Actions"],
     github: `${GH}/kaven`,
     metrics: [
-      { value: "53 → 83%", label: "of 30 agent tasks solved, by fixing the loop and not the model" },
-      { value: "5 ms", label: "to start the C sandbox that runs the code it writes" },
-      { value: "13.7", label: "tokens/s from my C++ engine on a CPU; llama.cpp gave 12.6" },
+      { value: "53 → 83%", label: "agent task success on 30 tasks, with the same model" },
+      { value: "5 ms", label: "startup time for the C sandbox" },
+      { value: "13.7", label: "tokens/s on CPU from the C++ engine (llama.cpp: 12.6)" },
     ],
-    summary:
-      "Kaven answers from my own records, fixes code, runs projects, works the computer and the browser, plans trips and does research, using a 4-billion-parameter model on a 4 GB graphics card. The parts most projects import are written here: the agent loop, the sandbox, the evaluation, the model gateway, the search, and an inference engine in C++.",
-    problem:
-      "A small local model makes mistakes, and an assistant with access to files, a terminal and a browser can turn one mistake into real damage. So the work was around the model: a loop that catches its errors, a sandbox that contains them, and tests that show whether a change really helped.",
+    summary: "Kaven is a personal AI assistant that runs on a 4-billion-parameter model within 4 GB of GPU memory. It edits code, operates the desktop and browser, and answers from private records. The agent loop, sandbox, evaluation harness, model gateway, search index and an inference engine are implemented from scratch rather than imported.",
+    problem: "Small local models fail often, and an agent with file, shell and browser access turns those failures into real side effects. Kaven treats the model as an unreliable component: errors are caught in the loop, contained by the sandbox, and measured by a repeatable evaluation.",
     features: {
       groups: [
-        { title: "Code", items: [
-          "Finds and fixes bugs on a copy of the project",
-          "Proves the fix with tests, then waits for one click",
-          "Explains a project with checked line numbers, and works out how to run it",
-        ] },
-        { title: "Computer and browser", items: [
-          "Installs apps, changes settings, finds and edits files, on Ubuntu and Windows",
-          "Uses a real browser: sees the page, clicks, types, follows tabs",
-          "Asks before anything is sent, and stops at payment",
-        ] },
-        { title: "Research and travel", items: [
-          "Opens and reads pages, cites them, and counts independent sources",
-          "Removes numbers and prices that no page supports",
-          "Plans trips from real map data, with saved trips that work on GPS alone",
-        ] },
-        { title: "Memory and private data", items: [
-          "BM25 recall, written from scratch, that forgives typos",
-          "Optional semantic search, merged by reciprocal rank fusion",
-          "Documents and logins in an AES-256-GCM vault that no model ever sees",
-        ] },
-        { title: "Model gateway", items: [
-          "One entry point for llama.cpp, Ollama, my C++ engine and Groq",
-          "Falls back when a model is down, with circuit breakers",
-          "Logs time to first token, tokens and cost for every attempt",
-        ] },
-        { title: "Evaluation", items: [
-          "38 tasks marked by hidden tests, 8 of them never used for tuning",
-          "Every prompt, tool call and result is recorded",
-          "28 recorded runs must replay exactly in CI, with no model needed",
-        ] },
-      ],
+        {
+          title: "Coding agent",
+          items: [
+            "Diagnoses and fixes defects on an isolated copy of the project",
+            "Verifies each change with tests before requesting approval",
+            "Explains codebases with verified line references"
+          ]
+        },
+        {
+          title: "Desktop and browser",
+          items: [
+            "Installs software, changes settings and manages files on Ubuntu and Windows",
+            "Operates a real browser across tabs and forms",
+            "Requires approval before sending data and stops at payment"
+          ]
+        },
+        {
+          title: "Research and travel",
+          items: [
+            "Reads source pages, cites them and counts independent confirmations",
+            "Removes figures that no retrieved page supports",
+            "Builds itineraries from map data, with offline navigation"
+          ]
+        },
+        {
+          title: "Memory and private data",
+          items: [
+            "BM25 index with spelling correction, built from scratch",
+            "Optional semantic retrieval with reciprocal rank fusion",
+            "AES-256-GCM vault that is never exposed to a model"
+          ]
+        },
+        {
+          title: "Model gateway",
+          items: [
+            "Single interface to llama.cpp, Ollama, Groq and the C++ engine",
+            "Ordered fallback with per-route circuit breakers",
+            "Latency, token and cost metrics for every attempt"
+          ]
+        },
+        {
+          title: "Evaluation",
+          items: [
+            "38 tasks graded by hidden tests, including 8 held out from tuning",
+            "Full traces of prompts, tool calls and results",
+            "28 recorded runs replayed deterministically in CI"
+          ]
+        }
+      ]
     },
     flowTitle: "One job, from request to result",
     flow: [
@@ -112,35 +128,29 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "Fix the loop before the model",
-        body:
-          "Reading the recorded failures showed most were the loop's fault. Now it runs the test after every edit, refuses a version that already failed, and can't finish until a command has succeeded. Same model, same 30 tasks: 16 solved became 25, with 9 fixed and none broken (p = 0.004).",
+        title: "Improve the loop before the model",
+        body: "Trace analysis showed that most failures came from the control loop. It now runs tests after every edit, rejects versions that have already failed, and cannot finish without a passing command. With the same model and the same 30 tasks, success rose from 16 to 25, with 9 fixed and no regressions (p = 0.004)."
       },
       {
-        title: "A sandbox in C, or no run at all",
-        body:
-          "Code the model writes gets a private copy in memory, no network and no view of my files. Namespaces, Landlock, seccomp and cgroups are stacked, so a hole in one is not a way out. 76 tests run attacks and ordinary programs against it. If isolation isn't available, the code doesn't run.",
+        title: "Mandatory isolation for generated code",
+        body: "Model-written code runs in a 570-line C sandbox that layers namespaces, Landlock, seccomp and cgroups, with no network and no access to user files. It starts in about 5 ms and is covered by 76 attack and compatibility tests. If isolation is unavailable, execution is refused."
       },
       {
-        title: "Private data closes the way out",
-        body:
-          "A web page can hide instructions in its text and fool a model. So once a job has read private data, every tool that could send data out is switched off for that job. The rule is in code and doesn't depend on the model behaving.",
+        title: "Data-flow control against prompt injection",
+        body: "Once a job reads private data, every tool capable of sending data out is disabled for the rest of that job. The rule is enforced in code, so it holds even if the model is manipulated by content it reads."
       },
       {
-        title: "An inference engine to see inside",
-        body:
-          "About 900 lines of C++ take a Qwen3 file to text: GGUF reader, tokenizer, attention, KV cache and AVX2 kernels for 4-bit weights. It splits 89,682 tokens exactly as llama.cpp does. Writing one token reads all 2.3 GB of weights, so memory speed is the limit, not arithmetic.",
+        title: "A from-scratch inference engine",
+        body: "About 900 lines of C++ implement a GGUF reader, BPE tokenizer, grouped-query attention, KV cache and AVX2 kernels for quantised weights. Tokenisation matches llama.cpp on all 89,682 test tokens. Profiling shows generation is bound by memory bandwidth, since each token reads 2.3 GB of weights."
       },
       {
-        title: "Never switch models mid-answer",
-        body:
-          "The gateway can change models before the first word, never after, because that would join two different answers. With the main model down, 200 of 200 requests were still answered.",
+        title: "Failover only before the first token",
+        body: "The gateway may switch models until output begins, and never afterwards, which prevents two models from contributing to one answer. With the primary model offline, 200 of 200 requests were served."
       },
       {
-        title: "Measured, then left off",
-        body:
-          "Semantic search sounded like an upgrade. On 3,000 documents it put the right one first 65.3% of the time against 68.2% for keywords, and was far slower. It stays optional, for questions whose words differ from the note.",
-      },
+        title: "Semantic search kept optional",
+        body: "On a 3,000-document benchmark, hybrid retrieval reached 65.3% recall@1 against 68.2% for BM25, at much higher latency. It remains available for paraphrased queries and is disabled by default."
+      }
     ],
     tables: [
       {
@@ -154,26 +164,26 @@ export const projects: Project[] = [
         source: "evals/agent/results, one run per task",
       },
       {
-        caption: "My C++ engine and llama.cpp, Qwen3 4B, CPU only",
-        head: ["", "My engine", "llama.cpp"],
+        caption: "C++ engine compared with llama.cpp (Qwen3 4B, CPU only)",
+        head: ["", "C++ engine", "llama.cpp"],
         rows: [
           ["Writing", "13.7 tokens/s", "12.6 tokens/s"],
           ["Reading a prompt", "22 tokens/s", "50 tokens/s"],
           ["Average distance from the exact score", "0.136", "0.151"],
         ],
-        source: "engine/README.md. Measured while other work was running, so close rather than a ranking.",
+        source: "engine/README.md. Measured under background load; treat speeds as comparable.",
       },
     ],
     findings: [
-      "On the eight fresh tasks, run five times each, it solves 5.4 on average (27 of 40 runs, 95% interval 52% to 80%). That is the fairer number, because those tasks were never used for tuning.",
-      "On 84,577 real documents, correcting typos puts the right result first 38.3% of the time instead of 29.5%.",
-      "Fine-tuning made no measurable difference to task success (p = 1.0). Fixing the loop did.",
-      "789 tests, and every design choice has a written decision record.",
+      "On 8 held-out tasks with 5 runs each, the agent solved 27 of 40 attempts (95% CI 52% to 80%). This is the fairest estimate, as these tasks were never used for tuning.",
+      "Spelling correction raised recall@1 on misspelled queries from 29.5% to 38.3% across 84,577 documents.",
+      "Fine-tuning produced no measurable change in task success (p = 1.0); the loop improvements did.",
+      "789 automated tests, with architecture decision records covering each major choice."
     ],
     limits: [
-      "The sandbox needs Linux. On Windows the agent asks before it runs code.",
-      "Two of the eight fresh tasks are never solved.",
-      "The sandbox can't protect against a bug in the Linux kernel itself.",
+      "The sandbox requires Linux. On Windows, the agent asks for approval before running code.",
+      "Two of the eight held-out tasks remain unsolved.",
+      "Kernel vulnerabilities are outside the sandbox's threat model."
     ],
   },
   {
@@ -181,7 +191,7 @@ export const projects: Project[] = [
     color: "#f59e0b",
     tags: ["systems", "databases", "cpp"],
     name: "FlexQL",
-    tagline: "A SQL-like database engine in C++17, with its own wire protocol and write-ahead log.",
+    tagline: "A SQL database engine in C++17 with write-ahead logging, crash recovery and a custom wire protocol.",
     domain: "Databases · Systems",
     period: "Feb – Mar 2026",
     context: "Design Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal",
@@ -195,43 +205,59 @@ export const projects: Project[] = [
       { value: "5.4 s", label: "to insert 10,000,000 rows" },
       { value: "22 / 22", label: "benchmark unit tests passing" },
     ],
-    summary:
-      "An embedded SQL engine that also runs as a server. It supports CREATE, INSERT, SELECT, WHERE and INNER JOIN, persists to disk through a write-ahead log with snapshot checkpoints, and serves multiple clients over Unix sockets or TCP.",
-    problem:
-      "The assignment fixed a client API and a benchmark harness, then left the engine open. I used it to learn where a database actually spends its time: how rows are laid out in memory, what a durable write costs, and how much of the latency is protocol rather than query.",
+    summary: "FlexQL runs embedded or as a server. It supports CREATE, INSERT, SELECT, WHERE and INNER JOIN, persists data through a write-ahead log with snapshot checkpoints, and serves concurrent clients over Unix sockets or TCP.",
+    problem: "The client API and benchmark harness were fixed by the assignment; the engine design was open. The goal was high insert throughput without giving up durability, which made row layout, log writes and protocol overhead the main engineering concerns.",
     features: {
       groups: [
-        { title: "SQL engine", items: [
-          "CREATE, INSERT, SELECT, WHERE and INNER JOIN",
-          "Batched inserts of many rows in one statement",
-          "Clear errors for invalid SQL",
-        ] },
-        { title: "Storage", items: [
-          "Each row in one contiguous block",
-          "String pools instead of an allocation per value",
-          "Primary-key hash index, O(1) lookups on average",
-        ] },
-        { title: "Durability", items: [
-          "Write-ahead log for every write",
-          "Snapshot checkpoints that keep the log short",
-          "Crash recovery by loading the snapshot and replaying the log",
-        ] },
-        { title: "Networking", items: [
-          "Unix socket or TCP, detected automatically",
-          "Framed protocol of its own",
-          "poll() multiplexing for many clients at once",
-        ] },
-        { title: "Client API", items: [
-          "C/C++ API and an interactive client",
-          "One handle is safe to share between threads",
-          "Results streamed straight out, without an extra copy",
-        ] },
-        { title: "Speed", items: [
-          "Preallocation and an index built only when needed",
-          "SELECT results cached on client and server",
-          "Profile-guided and link-time optimisation",
-        ] },
-      ],
+        {
+          title: "SQL engine",
+          items: [
+            "CREATE, INSERT, SELECT, WHERE and INNER JOIN",
+            "Multi-row batched inserts",
+            "Validation and error reporting for malformed SQL"
+          ]
+        },
+        {
+          title: "Storage",
+          items: [
+            "Contiguous fixed-width row layout",
+            "Append-only string pool per table",
+            "Primary-key hash index with O(1) average lookup"
+          ]
+        },
+        {
+          title: "Durability",
+          items: [
+            "Write-ahead logging, enabled by default",
+            "Snapshot checkpoints that bound log replay",
+            "Crash recovery from snapshot plus log"
+          ]
+        },
+        {
+          title: "Networking",
+          items: [
+            "Automatic Unix socket or TCP selection",
+            "Length-framed wire protocol",
+            "Connection multiplexing with poll()"
+          ]
+        },
+        {
+          title: "Client API",
+          items: [
+            "C/C++ client library and interactive shell",
+            "Thread-safe connection handles",
+            "Zero-copy result streaming"
+          ]
+        },
+        {
+          title: "Performance",
+          items: [
+            "Preallocation and lazy index construction",
+            "SELECT caching on client and server",
+            "Profile-guided and link-time optimisation"
+          ]
+        }
+      ]
     },
     flowTitle: "Request path, client to disk",
     flow: [
@@ -244,40 +270,35 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "Fixed-width rows and a string pool",
-        body:
-          "Each row is one contiguous blob of 8 bytes per column. Numbers are stored as doubles; strings are stored as an (offset, length) pair into an append-only pool per table. Inserts never allocate per row, which is most of why bulk insert is fast. The cost: INT and DECIMAL share one numeric representation, and the pool never compacts.",
+        title: "Fixed-width rows with a string pool",
+        body: "Each row is one contiguous block of 8 bytes per column. Strings are stored as offset and length pairs into an append-only pool, so inserts avoid per-row allocation. The cost is that INT and DECIMAL share one numeric representation and the pool is never compacted."
       },
       {
-        title: "One binary, three transports",
-        body:
-          "flexql_open() tries a Unix domain socket first, then TCP, then falls back to running the engine in-process. The same benchmark binary therefore runs against a local server, a remote one, or no server at all, without configuration.",
+        title: "One client, three transports",
+        body: "The client tries a Unix domain socket, then TCP, then an in-process engine. The same benchmark binary runs against a local server, a remote server or no server, without configuration."
       },
       {
-        title: "Concurrent connections, serialized execution",
-        body:
-          "The server multiplexes many clients with poll(), but executes queries one at a time against the shared engine. That keeps the engine deterministic and the shared state simple. The trade-off is no parallel query execution; for parallel throughput the API recommends one connection per thread.",
+        title: "Concurrent connections, serialised execution",
+        body: "The server multiplexes clients with poll() and executes queries one at a time. This keeps shared state simple and execution deterministic, at the cost of parallel query throughput."
       },
       {
-        title: "Durability as a dial",
-        body:
-          "Persistence is on by default: every write goes to the WAL, and snapshots bound how much log has to be replayed after a crash. fsync on every write is opt-in, because it is much slower, and the docs say so rather than hiding it.",
+        title: "Configurable durability",
+        body: "Every write is logged by default, and snapshots limit replay time after a crash. Per-write fsync is opt-in because of its throughput cost, and the trade-off is documented."
       },
       {
-        title: "Making the hot path cheap",
-        body:
-          "Insert throughput came from batching, preallocation, building the index lazily, profile-guided optimisation with LTO, and caching SELECT responses on both client and server.",
-      },
+        title: "Optimising the insert path",
+        body: "Throughput came from batching, preallocation, lazy indexing, and profile-guided optimisation with LTO."
+      }
     ],
     findings: [
-      "Inserted 10,000,000 rows in 5,411 ms through the official benchmark harness (1,848,087 rows/s).",
-      "All 22 benchmark unit tests pass, including join validation, empty results and rejection of invalid SQL.",
-      "The automated durability runs pass 21 out of 21, in-process and against the server.",
-      "State survives a restart: WAL replay plus snapshot recovery are covered by the persistence tests.",
+      "10,000,000 rows inserted in 5,411 ms on the official benchmark harness (1,848,087 rows/s).",
+      "All 22 benchmark unit tests pass, covering joins, empty results and invalid SQL.",
+      "21 of 21 automated durability runs pass, both in-process and against the server.",
+      "Persistence tests verify recovery through log replay and snapshots."
     ],
     limits: [
-      "WHERE accepts a single predicate; AND / OR are intentionally out of scope.",
-      "Query execution is serialized, so throughput does not scale with cores on a single engine.",
+      "WHERE supports a single predicate; AND and OR are out of scope.",
+      "Serialised execution means throughput does not scale with cores on a single engine."
     ],
   },
   {
@@ -285,7 +306,7 @@ export const projects: Project[] = [
     color: "#8b5cf6",
     tags: ["backend", "ml", "databases"],
     name: "OmniStream",
-    tagline: "A cross-domain recommender: two-stage retrieval and ranking on Postgres, pgvector and Redis.",
+    tagline: "A cross-domain recommendation service with two-stage retrieval, learned ranking and automated retraining.",
     domain: "Backend · Recommender systems",
     period: "Apr – May 2026",
     context: "Design Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal",
@@ -297,10 +318,8 @@ export const projects: Project[] = [
       { value: "11×", label: "more requests/s on recommendations with Redis caching" },
       { value: "10,823", label: "items across movies, talks, music and news" },
     ],
-    summary:
-      "Recommendations across five content domains. Candidates come from semantic search, collaborative filtering and a two-tower model; a learned ranker and an MMR diversity pass order them. It runs as a JWT-authenticated API with an event pipeline and scheduled retraining.",
-    problem:
-      "A movie and a TED talk share no interaction history, so the system has to connect them through content and behaviour together. I also wanted it to behave like a service rather than a notebook: models retrain on their own, and a bad model must not reach users.",
+    summary: "OmniStream serves recommendations across five content domains. Semantic search, collaborative filtering and a two-tower model generate candidates; a learned ranker and an MMR diversity pass order them. It is delivered as an authenticated API with an event pipeline and scheduled retraining.",
+    problem: "Items in different domains share no interaction history, so relevance has to come from content and behaviour combined. The system also had to operate as a service: retrain without supervision, and never promote a model that performs worse.",
     flowTitle: "From request to ranked feed",
     flow: [
       { label: "React client", note: "REST + JWT" },
@@ -312,30 +331,25 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "A two-tower model written by hand",
-        body:
-          "The retriever is trained from scratch in NumPy with a manual forward and backward pass and an in-batch softmax (InfoNCE) loss. Writing the gradients myself was the point: it is the standard large-scale retrieval architecture and I wanted to know how it actually trains.",
+        title: "Two-tower retrieval implemented in NumPy",
+        body: "The retriever is trained with a hand-written forward and backward pass and an in-batch softmax (InfoNCE) loss. Implementing the gradients directly gave full control over, and a clear view of, a standard large-scale retrieval architecture."
       },
       {
-        title: "Retraining with a promotion gate",
-        body:
-          "A scheduled job retrains collaborative filtering, the two-tower model and the ranker, then runs offline evaluation. The new model stays live only if nDCG@10 does not regress more than 3%; otherwise the previous artifacts are restored. I tested the rollback by forcing a regression and checking file checksums. Every decision is appended to an audit log.",
+        title: "Retraining behind a promotion gate",
+        body: "A scheduled job retrains the collaborative filter, the two-tower model and the ranker, then evaluates them offline. A new model is promoted only if nDCG@10 falls by no more than 3%; otherwise the previous artifacts are restored. Rollback was verified with a forced regression and file checksums, and every decision is logged."
       },
       {
-        title: "Serve a cheap model, train an expensive one",
-        body:
-          "The LightGBM LambdaMART ranker is the teacher. Production serves a linear student fitted to the teacher's scores (R² = 0.92), which runs in Node without a Python service in the request path.",
+        title: "Distilled ranker in production",
+        body: "A LightGBM LambdaMART model acts as teacher for a linear student (R² = 0.92). The student runs inside the Node service, which removes a Python dependency from the request path."
       },
       {
-        title: "Events that survive a crashed worker",
-        body:
-          "Analytics events go through Redis Streams with consumer groups, retries and a dead-letter queue. XAUTOCLAIM reclaims messages from a consumer that died mid-processing, and there is a test for exactly that.",
+        title: "Fault-tolerant event processing",
+        body: "Events flow through Redis Streams with consumer groups, retries and a dead-letter queue. Messages held by a failed consumer are reclaimed with XAUTOCLAIM, a path covered by an automated test."
       },
       {
-        title: "Search that forgives typos",
-        body:
-          "Typeahead ranks by trigram similarity with a GIN pg_trgm index, about 8 ms per query at 10K+ items, so \"intersteller\" still finds Interstellar. Stale in-flight requests are cancelled on each keystroke.",
-      },
+        title: "Typo-tolerant search",
+        body: "Typeahead ranks by trigram similarity on a GIN index, at about 8 ms per query over 10,000+ items. Outdated in-flight requests are cancelled on each keystroke."
+      }
     ],
     tables: [
       {
@@ -359,14 +373,14 @@ export const projects: Project[] = [
       },
     ],
     findings: [
-      "On full-catalog candidate recall, the two-tower model alone reaches 0.897 Recall@200, the best single retriever.",
-      "Splitting a fixed candidate budget evenly across retrievers did worse than the two-tower model alone at every K. Fixed weights dilute a strong signal.",
-      "Near-perfect precision on sampled negatives (1 positive vs 100 random items) mostly measures how easy random negatives are, so I report full-catalog recall alongside it.",
-      "82 automated tests run against an isolated database, covering auth, rate limiting, worker crash recovery and malformed input.",
+      "The two-tower model reaches 0.897 Recall@200 over the full catalog, the best of any single retriever.",
+      "Dividing a fixed candidate budget evenly across retrievers underperformed the two-tower model alone at every K.",
+      "Sampled-negative precision overstates quality, so full-catalog recall is reported alongside it.",
+      "82 automated tests cover authentication, rate limiting, worker recovery and malformed input."
     ],
     limits: [
-      "User interactions are simulated (300 users, about 33K events) because there is no real user base; the catalog itself is real data for four of the five domains.",
-      "No end-to-end browser tests and no fairness analysis yet.",
+      "Interactions are simulated (300 users, about 33,000 events). Catalog data is real for four of the five domains.",
+      "End-to-end browser tests and fairness analysis are not yet implemented."
     ],
   },
   {
@@ -374,7 +388,7 @@ export const projects: Project[] = [
     color: "#10b981",
     tags: ["ai", "backend", "agents"],
     name: "Lazy Planner",
-    tagline: "A scheduling agent that can touch your real calendar, and is built so it can't do so by accident.",
+    tagline: "A LangGraph scheduling agent for Google Calendar with validated tools, explicit confirmation and auditable execution.",
     domain: "Agentic AI · Backend",
     period: "Feb – Mar 2026",
     context: "Design Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal",
@@ -384,12 +398,10 @@ export const projects: Project[] = [
     metrics: [
       { value: "80", label: "pytest tests with mocked LLM and Calendar API" },
       { value: "21", label: "agent evaluation scenarios run in CI" },
-      { value: "1", label: "function in the codebase allowed to mutate a calendar" },
+      { value: "1", label: "function with permission to modify a calendar" },
     ],
-    summary:
-      "You ask it in plain English, from Telegram or a web app, to create, move or cancel meetings. It checks your Google Calendar for conflicts, proposes a change and only acts after you confirm. Conversations pause and resume across requests.",
-    problem:
-      "A language model alone can't check a calendar, and shouldn't be trusted to write to one. The hard part was not calling the API. It was the engineering around it: validation, state that survives between messages, an explicit confirmation step, and failures that are recorded instead of lost.",
+    summary: "Lazy Planner creates, moves and cancels meetings from natural-language requests through Telegram or a web app. It checks Google Calendar for conflicts, proposes a change and executes it only after explicit confirmation. Conversations persist across requests.",
+    problem: "A language model cannot verify calendar state and should not write to it unsupervised. The engineering work lies in the surrounding controls: argument validation, durable conversation state, a confirmation step, and recorded failures.",
     flowTitle: "One turn through the agent graph",
     flow: [
       { label: "Interfaces", parts: ["Telegram webhook", "React web app"] },
@@ -402,33 +414,28 @@ export const projects: Project[] = [
     decisions: [
       {
         title: "The model proposes, code executes",
-        body:
-          "Tools such as propose_create_event only validate arguments, check conflicts and store a PendingAction. Exactly one function calls a mutating Calendar method, and it is reachable only after the graph's interrupt returns an explicit True.",
+        body: "Tools validate arguments, check conflicts and store a pending action. A single function can modify the calendar, and it is reachable only after the graph's interrupt returns an explicit approval."
       },
       {
-        title: "Yes means yes, by regex",
-        body:
-          "Whether a reply counts as confirmation is decided by deterministic parsing, not by asking the model. The one irreversible decision in the system does not depend on how a model reads \"yeah I guess so\". Ambiguous replies re-prompt and stay paused.",
+        title: "Deterministic confirmation",
+        body: "Confirmation replies are parsed with fixed rules instead of a model call, so the one irreversible decision does not depend on model interpretation. Ambiguous replies prompt again and the action stays paused."
       },
       {
-        title: "A bug I found in my own migration",
-        body:
-          "LangGraph re-runs an interrupted node from the top on resume. My first graph created the pending action and paused in the same node, so an ambiguous reply created a duplicate. Splitting tools and confirmation into separate nodes fixed it, and a regression test pins it.",
+        title: "Separating side effects from interrupts",
+        body: "LangGraph restarts an interrupted node from the beginning on resume, which caused duplicate pending actions in an early version. Moving tool execution and confirmation into separate nodes resolved it, and a regression test covers the case."
       },
       {
-        title: "Nothing is marked done before it's done",
-        body:
-          "Each action moves PENDING → EXECUTING → EXECUTED or FAILED (or REJECTED). It flips to EXECUTED only after the Calendar API returns; any exception is stored as FAILED with its reason and an audit-log row.",
+        title: "Explicit execution states",
+        body: "Every action moves from PENDING to EXECUTING, then to EXECUTED or FAILED, or is REJECTED. Success is recorded only after the Calendar API responds; exceptions are stored with their cause and an audit entry."
       },
       {
-        title: "OAuth handled like it matters",
-        body:
-          "OAuth state tokens are single-use and expire, which protects the callback against CSRF. Refresh tokens are stored per user and encrypted, and logs redact secrets. Timezone arithmetic is done in code, never by the model.",
-      },
+        title: "OAuth and credential handling",
+        body: "State tokens are single-use and expire, which protects the callback from CSRF. Refresh tokens are encrypted per user, logs redact secrets, and timezone arithmetic is done in code."
+      }
     ],
     findings: [
-      "Third iteration of what started as a single-user CLI lab script. Moving from a hand-rolled state machine to LangGraph removed a duplicated source of conversation state.",
-      "CI runs the backend tests, the evaluation harness and the frontend build on every push.",
+      "Migrating from a custom state machine to LangGraph removed a duplicated source of conversation state.",
+      "CI runs the backend tests, the evaluation harness and the frontend build on every push."
     ],
   },
   {
@@ -436,7 +443,7 @@ export const projects: Project[] = [
     color: "#f43f5e",
     tags: ["ml", "research", "llm"],
     name: "IndicLens",
-    tagline: "A complete benchmark for whether language models understand India, not just its languages.",
+    tagline: "An end-to-end benchmark for the cultural alignment of large language models in Indian contexts.",
     domain: "Research · LLM evaluation",
     period: "May 2026 – present",
     context: "M.Tech thesis, IIT Kharagpur · Advisor: Prof. Ritesh Sarkhel",
@@ -445,13 +452,11 @@ export const projects: Project[] = [
     github: `${GH}/IndicLens`,
     metrics: [
       { value: "4,869", label: "items from 31 source groups in the November 2026 build, in 25 languages" },
-      { value: "9", label: "dimensions of cultural alignment, from festivals to family conflict" },
-      { value: "27", label: "models registered in the engine, both global and Indian-built" },
+      { value: "9", label: "dimensions of cultural alignment" },
+      { value: "27", label: "models supported by the inference engine" },
     ],
-    summary:
-      "IndicLens is an end-to-end system for measuring how well language models handle Indian culture: a framework that defines what to test, a benchmark that tests it, an engine that runs any model on it, and an analysis suite that explains the score. I designed and built all four.",
-    problem:
-      "Ask a model how to sell a house in Bengaluru and it may answer fluently about closing attorneys, when the real answer involves an Encumbrance Certificate and the Sub-Registrar. Fluency hides that kind of mistake. Existing datasets each catch one piece of it: knowledge, language, bias or law. IndicLens brings them into one system and keeps clear what each score means.",
+    summary: "IndicLens measures how well language models handle Indian cultural context. It combines an evaluation framework, a unified benchmark, a scalable inference engine and a statistical analysis suite, all designed and built as part of my M.Tech thesis.",
+    problem: "Fluent output can conceal culturally incorrect answers. Asked how to sell a house in Bengaluru, a model may describe closing attorneys when the process involves an Encumbrance Certificate and the Sub-Registrar. Existing datasets cover knowledge, language, bias or law in isolation; IndicLens evaluates them in one system with clearly separated scores.",
     features: {
       addedLabel: "v20",
       groups: [
@@ -460,60 +465,66 @@ export const projects: Project[] = [
           items: [],
           added: [
             "Four pillars and nine dimensions of cultural alignment",
-            "Four lenses across them: evidence, fairness, individual agency and sensitivity to cues",
-            "Four profiles that keep culture, controls, law and medicine, and bias apart",
-          ],
+            "Cross-cutting lenses: evidence, fairness, individual agency and cue sensitivity",
+            "Separate profiles for core culture, controls, professional domains and bias"
+          ]
         },
         {
           title: "Benchmark",
-          items: ["Cultural knowledge, language, law, medicine, bias and hate speech in one schema", "Every item keeps its source and language", "An adapter per source brings every answer format to one zero-based index"],
-          added: [
-            "Grown from 1,990 to 4,869 items, and from 16 fields to 53",
-            "266 new items on values, change, response choice and conflict",
-            "Several regional answers kept for regional questions",
-            "298 repeated questions removed",
-            "Structural checks passed by 4,480 multiple-choice and legal records",
+          items: [
+            "Cultural knowledge, language, law, medicine, bias and hate speech in one schema",
+            "Source and language recorded for every item",
+            "Source-specific adapters that normalise answer formats"
           ],
+          added: [
+            "Expanded from 1,990 to 4,869 items, and from 16 to 53 schema fields",
+            "266 new items on values, change, situated response and conflict",
+            "Multiple regional reference answers",
+            "298 duplicates removed",
+            "4,480 records passed structural validation"
+          ]
         },
         {
           title: "Inference engine",
           items: [
-            "27 registered models, global and Indian-built",
-            "vLLM for speed, Hugging Face as the fallback, 4-bit when memory is tight",
-            "Precision picked to suit the GPU, from the P100 up",
-            "Long runs split across SLURM jobs",
-          ],
+            "27 registered models, global and Indian",
+            "vLLM backend with Hugging Face fallback and 4-bit support",
+            "GPU-aware precision selection",
+            "Sharded execution on SLURM"
+          ]
         },
         {
-          title: "Fair scoring",
+          title: "Scoring",
           items: [
-            "The answer key never enters the prompt",
-            "Options shuffled between runs, then a majority vote",
-            "Flags models that favour one letter",
-            "Replies with no clear choice count as failures, not guesses",
+            "Answer keys excluded from prompts",
+            "Seeded option permutation with majority voting",
+            "Position-bias detection",
+            "Unparseable responses scored as failures"
           ],
-          added: ["Saved replies can be rescored without running the model again"],
+          added: [
+            "Offline rescoring of saved responses"
+          ]
         },
         {
-          title: "Judge and bias",
+          title: "Judging and bias",
           items: [
-            "LLM judge scores facts, cultural fit and fluency from 1 to 5",
-            "Tests on the judge: prompt order, repeatability, length and family preference",
-            "Stereotype score from -1 to +1, adapted from BBQ",
-          ],
+            "LLM judge for factual accuracy, cultural fit and fluency",
+            "Judge reliability tests: order, repeatability, length and model family",
+            "BBQ-style stereotype score from -1 to +1"
+          ]
         },
         {
           title: "Statistics",
           items: [
-            "Exact McNemar tests and paired bootstrap for model comparisons",
-            "GEE and GLMM models for grouped questions",
-            "Benjamini-Hochberg false-discovery control across comparisons",
-            "Six checks on how the mix of questions affects a ranking",
-            "Item diagnostics that point to suspicious questions",
-            "A 12-step data check before any analysis",
-          ],
-        },
-      ],
+            "Exact McNemar tests and paired bootstrap",
+            "GEE and GLMM models for clustered items",
+            "Benjamini-Hochberg false discovery rate control",
+            "Six composition-sensitivity checks",
+            "Item-level diagnostics",
+            "12-stage validation before analysis"
+          ]
+        }
+      ]
     },
     flowTitle: "From question to scorecard",
     flow: [
@@ -526,45 +537,37 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "Culture is nine things, not one",
-        body:
-          "Knowing a festival's name is different from reading an indirect refusal or settling a family disagreement. The framework separates knowledge, salience, pragmatics, context, values, regional diversity, change over time, situated responses and conflict, so a score says what a model is good at.",
+        title: "Nine dimensions in place of one score",
+        body: "Knowledge, salience, pragmatics, context, values, regional diversity, change over time, situated response and conflict are measured separately, so results show where a model succeeds and where it fails."
       },
       {
-        title: "Four profiles, so one number can't mislead",
-        body:
-          "Core culture, general controls, legal and medical, and bias are scored apart. A model that is strong at school science can't pass for one that understands India.",
+        title: "Separate evaluation profiles",
+        body: "Core culture, general controls, professional domains and bias are reported independently. Strong general reasoning therefore cannot be mistaken for cultural understanding."
       },
       {
-        title: "India doesn't have one answer",
-        body:
-          "Everyday customs differ by region, so regional questions keep three to five regional answers instead of one majority view. Where existing datasets had little on values, change, response choice and conflict, I wrote 266 new items.",
+        title: "Regional variation as ground truth",
+        body: "Customs differ across India, so regional items carry three to five reference answers in place of a single majority view. Another 266 items were written to cover values, change, situated response and conflict."
       },
       {
-        title: "Ask again with the options shuffled",
-        body:
-          "Models can favour a letter instead of an answer. Each question runs under several seeded option orders, every reply is mapped back to the original option, and the majority wins. The engine also flags a model that just keeps picking the same letter.",
+        title: "Controlling for position bias",
+        body: "Each question runs under several seeded option orders. Responses are mapped back to the original options and resolved by majority vote, and models that favour a fixed letter are flagged."
       },
       {
-        title: "Open answers get a judge, and the judge gets tested",
-        body:
-          "Free-form replies are scored by an LLM judge on factual correctness, cultural fit and fluency. A separate suite tests the judge itself: prompt order, repeatability, and whether it favours long answers or models from its own family.",
+        title: "A validated LLM judge",
+        body: "Open-ended responses are scored on factual accuracy, cultural fit and fluency. A dedicated suite tests the judge for prompt-order effects, repeatability, length preference and same-family preference."
       },
       {
-        title: "Bias has its own measure",
-        body:
-          "Accuracy can't show stereotyping. A dedicated score, from -1 to +1, measures how often a model picks the stereotyped group when it commits to an answer.",
+        title: "Dedicated bias measurement",
+        body: "Accuracy does not capture stereotyping. A separate score from -1 to +1 measures how often a model selects the stereotyped group when it commits to an answer."
       },
       {
-        title: "Built to question its own ranking",
-        body:
-          "Six checks, including equal weight per dataset, category or language, leaving one dataset out and resampling, show whether a ranking depends on the mix. Item diagnostics point to questions every model gets wrong the same way.",
+        title: "Testing the stability of rankings",
+        body: "Six checks, including equal weighting, leave-one-dataset-out and resampling, show whether a ranking depends on benchmark composition. Item diagnostics identify questions that models consistently miss in the same way."
       },
       {
-        title: "Generate once, analyse many times",
-        body:
-          "Every raw reply is saved, so the analysis reruns without a GPU. A validator checks the data before any statistics run, one orchestrator drives the stages, and 41 unit tests cover the maths.",
-      },
+        title: "Inference decoupled from analysis",
+        body: "Raw responses are stored, so analysis can be repeated without a GPU. A validator checks inputs before any statistics run, an orchestrator manages the stages, and 41 unit tests cover the computations."
+      }
     ],
     tables: [
       {
@@ -583,9 +586,9 @@ export const projects: Project[] = [
       },
     ],
     findings: [
-      "In this first comparison there is plenty of room to improve: the best of the three answers two questions in five correctly.",
-      "Sarvam-1, a 2B model trained for Indian languages, edges ahead of the 7B Qwen on cultural salience.",
-      "Indirect meaning and regional variation are the hardest for Sarvam-1, at 25.8% and 24.4%, where guessing gives 25%.",
+      "The strongest of the three models answered 40.2% of questions correctly, against a 25% random baseline.",
+      "Sarvam-1, a 2B model trained for Indian languages, outperformed the 7B Qwen model on cultural salience (62.2% against 59.5%).",
+      "Indirect meaning and regional variation were the hardest areas for Sarvam-1, at 25.8% and 24.4%."
     ],
   },
   {
@@ -593,7 +596,7 @@ export const projects: Project[] = [
     color: "#0ea5e9",
     tags: ["networking", "systems", "research"],
     name: "SimNet",
-    tagline: "A discrete-event simulator comparing IP and Named Data Networking, with and without SDN control.",
+    tagline: "A discrete-event simulator for comparing IP and Named Data Networking under distributed and SDN control.",
     domain: "Networking · Simulation",
     period: "Mar – Apr 2026",
     context: "Internet Architecture & Protocols, IIT Kharagpur · Prof. Soumya K. Ghosh",
@@ -607,43 +610,59 @@ export const projects: Project[] = [
       { value: "86%", label: "fewer upstream transmissions from PIT aggregation" },
       { value: "12.7%", label: "lower latency for SDN routing vs distributed" },
     ],
-    summary:
-      "Four architectures (IP, NDN, IP+SDN, NDN+SDN) run on the same topology, workload, link model, failure schedule and random seed, so any difference in the results comes from the architecture.",
-    problem:
-      "Comparisons between network architectures are easy to rig by accident: different delay models, a free controller, latency counted as hops. The goal was a comparison where the only thing that changes is the architecture being tested.",
+    summary: "SimNet runs four architectures (IP, NDN, IP+SDN and NDN+SDN) on identical topologies, workloads, link models, failure schedules and random seeds, so differences in results can be attributed to the architecture.",
+    problem: "Network architecture comparisons are easily skewed by mismatched delay models, cost-free controllers or latency measured in hops. SimNet holds every condition constant except the architecture under test.",
     features: {
       groups: [
-        { title: "Four architectures", items: [
-          "IP and NDN forwarding",
-          "Distributed routing or a central SDN controller",
-          "The same topology, load, failures and seed for all four",
-        ] },
-        { title: "NDN data plane", items: [
-          "FIB, PIT and Content Store",
-          "Caching inside the network",
-          "Interest aggregation, so repeated requests share one fetch",
-        ] },
-        { title: "SDN control plane", items: [
-          "Dijkstra routing over links of different speeds",
-          "Over 70% lower route cost for the nodes that avoid slow links",
-          "Controller round-trip time is charged, not ignored",
-        ] },
-        { title: "Failures and load", items: [
-          "Link failures with measured reconvergence",
-          "Uniform, Zipf, bursty and shifting demand",
-          "Packet loss and queue limits",
-        ] },
-        { title: "Measurements", items: [
-          "Average, p95 and p99 latency",
-          "Round-trip time and queueing delay",
-          "Upstream transmissions and route cost",
-        ] },
-        { title: "Dashboard", items: [
-          "Flask app that runs simulations as background jobs",
-          "Topology drawn as SVG",
-          "Packet traces you can play back",
-        ] },
-      ],
+        {
+          title: "Architectures",
+          items: [
+            "IP and NDN forwarding",
+            "Distributed routing and centralised SDN control",
+            "Identical topology, load, failures and seed across all four"
+          ]
+        },
+        {
+          title: "NDN data plane",
+          items: [
+            "FIB, PIT and Content Store",
+            "In-network caching",
+            "Interest aggregation for concurrent requests"
+          ]
+        },
+        {
+          title: "SDN control plane",
+          items: [
+            "Dijkstra routing over heterogeneous links",
+            "Over 70% lower route cost for affected nodes",
+            "Controller round-trip time included in the model"
+          ]
+        },
+        {
+          title: "Workloads and failures",
+          items: [
+            "Uniform, Zipf, bursty and shifting demand",
+            "Link failures with measured reconvergence",
+            "Packet loss and queue limits"
+          ]
+        },
+        {
+          title: "Metrics",
+          items: [
+            "Average, p95 and p99 latency",
+            "Round-trip time and queueing delay",
+            "Upstream transmissions and route cost"
+          ]
+        },
+        {
+          title: "Dashboard",
+          items: [
+            "Flask application with asynchronous jobs",
+            "SVG topology rendering",
+            "Packet trace playback"
+          ]
+        }
+      ]
     },
     flowTitle: "What every run shares, and what it swaps",
     flow: [
@@ -656,37 +675,35 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "Same link, same delay model, by construction",
-        body:
-          "IP and NDN traverse links through the same timing class. Latency is never hops × constant: it adds propagation, transmission, queueing that comes from real link occupancy, and processing.",
+        title: "A shared link model",
+        body: "IP and NDN use the same timing model. Latency is the sum of propagation, transmission, processing, and queueing derived from actual link occupancy."
       },
       {
-        title: "The SDN controller isn't free",
-        body:
-          "The controller pays a configurable round-trip time and pushes routes only to nodes whose route changed. Nodes keep forwarding on stale tables until the update lands, so both the benefit and the cost of centralised control show up in the numbers.",
+        title: "Realistic controller cost",
+        body: "The controller incurs a configurable round-trip time and updates only nodes whose routes changed. Nodes continue on stale tables until an update arrives, so both the benefit and the cost of central control are measured."
       },
       {
-        title: "Simulated time only",
-        body:
-          "The event loop jumps from event to event, so an hour of traffic runs in milliseconds. A test asserts that nothing in the codebase sleeps to represent delay.",
+        title: "Purely simulated time",
+        body: "The event loop advances from event to event, so an hour of traffic completes in milliseconds. A test enforces that no component sleeps to represent delay."
       },
       {
-        title: "Careful with the word \"best\"",
-        body:
-          "The dashboard highlights the \"lowest observed latency\" and shows p95/p99 next to averages, because an architecture can improve the mean while hurting the tail.",
-      },
+        title: "Tail latency alongside averages",
+        body: "p95 and p99 are reported next to the mean, because an architecture can improve average latency while degrading the tail."
+      }
     ],
     findings: [
-      "Headline results are locked in as tests, so a code change that silently alters a finding fails CI.",
+      "Headline results are encoded as tests, so a change that alters a finding fails CI."
     ],
-    limits: ["A logical simulator in the spirit of ns-3 or ndnSIM, much smaller in scope. It does not model full TCP or byte-accurate packets."],
+    limits: [
+      "SimNet is a logical simulator, narrower in scope than ns-3 or ndnSIM. It does not model full TCP or byte-accurate packets."
+    ],
   },
   {
     slug: "linkvault",
     color: "#3b82f6",
     tags: ["web", "backend", "security"],
     name: "LinkVault",
-    tagline: "Share files and text through links that keep their promises: nine views means nine.",
+    tagline: "A secure file and text sharing platform with access limits that hold under concurrency.",
     domain: "Full stack · Concurrency · Security",
     period: "Jan – Feb 2026 · v2 live since Dec 2026",
     context: "Began in Design Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal",
@@ -696,66 +713,87 @@ export const projects: Project[] = [
     live: "https://linkvault-alpha.vercel.app",
     liveLabel: "Try it live",
     metrics: [
-      { value: "25 → 1", label: "simultaneous opens of a one-time link, and exactly one gets in" },
-      { value: "103", label: "automated tests passing, including races and account takeover" },
-      { value: "5 min", label: "life of a signed file URL, so files can't outlive their link" },
+      { value: "25 → 1", label: "concurrent requests for a one-time link, one admitted" },
+      { value: "103", label: "automated tests, including race conditions and account takeover" },
+      { value: "5 min", label: "lifetime of each signed file URL" },
     ],
-    summary:
-      "Paste text or drop in a file and get a short link that you control: how long it lives, how many times it opens, who can open it, and whether it erases itself after one read. It began as a lab project with passwords, expiry, one-time links, QR codes and highlighted code. Version 2 keeps all of that and adds strict limits, sharing with named people, Google sign-in and answers from your own documents.",
-    problem:
-      "Ten people open a link that allows nine, at the same moment. Most code reads the counter, sees room and lets all ten in. \"Opens once\" is a promise about secrets, so version 2 is built around keeping it when everyone clicks at once.",
+    summary: "LinkVault shares text and files through links with configurable expiry, view limits, passwords and named recipients. Version 2 extends the original platform with transactional access control, Google sign-in, per-recipient permissions and cited question answering over uploaded documents.",
+    problem: "A view limit enforced by reading and then updating a counter fails under concurrent requests: several visitors can pass the check before any update is committed. For one-time secrets, that is a security defect. Version 2 enforces every access rule inside a single transaction.",
     features: {
       addedLabel: "v2",
       groups: [
         {
-          title: "Share anything",
+          title: "Sharing",
           items: [
-            "Paste text or drag in a file, with or without an account",
-            "Short 10-character links, custom names and a QR code",
-            "Code is detected and coloured, and the reader can switch it off",
+            "Text and file sharing, with or without an account",
+            "Short links, custom aliases and QR codes",
+            "Syntax highlighting with language detection"
           ],
-          added: ["Detection for 21 languages, with a manual choice"],
-        },
-        {
-          title: "Decide how it ends",
-          items: ["An expiry time on every link", "View limits", "One-time links that erase themselves when opened", "Delete at any moment"],
-          added: ["Choose what a view means: every open, each browser or each account"],
-        },
-        {
-          title: "Decide who gets in",
-          items: ["Passwords, stored as bcrypt hashes"],
           added: [
-            "Share with named people, each with their own view limit and end date",
-            "Add, change or remove someone after the link is out",
-            "People who aren't invited never learn who is",
+            "Detection for 21 languages, with manual override"
+          ]
+        },
+        {
+          title: "Lifetime control",
+          items: [
+            "Configurable expiry",
+            "View limits",
+            "One-time links deleted on access",
+            "Immediate revocation"
           ],
+          added: [
+            "Counting per open, per browser or per account"
+          ]
         },
         {
-          title: "Your account",
-          items: ["My links page with a filter", "Links made before signing up can be moved into your account", "Password reset"],
-          added: ["Google sign-in, protected by PKCE, state and nonce", "Email confirmation", "Log out every other device"],
+          title: "Access control",
+          items: [
+            "Password protection with bcrypt hashing"
+          ],
+          added: [
+            "Named recipients with individual limits and end dates",
+            "Recipients editable after sharing",
+            "Recipient lists hidden from other visitors"
+          ]
         },
         {
-          title: "Ask your documents",
+          title: "Accounts",
+          items: [
+            "Link management dashboard",
+            "Claiming of links created anonymously",
+            "Password reset"
+          ],
+          added: [
+            "Google sign-in with PKCE, state and nonce",
+            "Email verification",
+            "Remote session revocation"
+          ]
+        },
+        {
+          title: "Document Q&A",
           items: [],
           added: [
-            "Questions answered from your own text, PDF and Word links",
-            "Search by meaning (pgvector) and by keyword, merged with reciprocal rank fusion",
-            "Answers cite their sources, with page numbers for PDFs",
-            "Password-protected and one-time links are never sent to the AI",
-          ],
+            "Question answering over text, PDF and Word files",
+            "Hybrid pgvector and keyword search with reciprocal rank fusion",
+            "Answers with source citations and PDF page numbers",
+            "Password-protected and one-time links excluded from AI processing"
+          ]
         },
         {
-          title: "Security and cleanup",
-          items: ["Expired links and their files are removed automatically", "JWT-signed sessions and parameterized SQL throughout", "Soft deletion, so a removed link stops working at once"],
-          added: [
-            "Files are private and reached only through 5-minute signed URLs",
-            "Limits on password guessing by address, account and link",
-            "Protection against XSS, CSRF and forged sign-ins",
-            "Failed file deletions are retried until they succeed",
+          title: "Security and operations",
+          items: [
+            "Automated cleanup of expired content",
+            "JWT-signed sessions and parameterised SQL",
+            "Soft deletion"
           ],
-        },
-      ],
+          added: [
+            "Private storage with 5-minute signed URLs",
+            "Rate limiting by address, account and link",
+            "XSS and CSRF protection",
+            "Retried file deletion"
+          ]
+        }
+      ]
     },
     flowTitle: "Opening a shared link",
     flow: [
@@ -768,46 +806,39 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "Nine places means nine people",
-        body:
-          "Each open locks the link's row, checks every rule and counts, all in one Postgres transaction. The tenth visitor waits, reads the updated count and is refused. A database constraint backs this up for links that count people. I skipped a Redis lock because it can expire mid-work and can't commit together with the count.",
+        title: "Transactional access limits",
+        body: "Each request locks the link row, evaluates every rule and records the view in one PostgreSQL transaction, backed by a database constraint. A Redis lock was rejected because it can expire mid-operation and cannot commit atomically with the count."
       },
       {
-        title: "Previews don't burn one-time links",
-        body:
-          "Chat apps fetch every link you paste to build a preview. So GET only describes a link, and it takes a POST to open it. A one-time secret survives being pasted into a group chat.",
+        title: "Separating preview from access",
+        body: "Messaging apps fetch URLs to build previews. GET therefore returns only link metadata, and opening the content requires a POST, so previews never consume a one-time link."
       },
       {
-        title: "Shared with a person, not just an address",
-        body:
-          "A link can be limited to named people, each with their own view limit and end date. They must confirm the email first, through Google or an emailed link; otherwise anyone could register your friend's address and walk in.",
+        title: "Verified recipient identity",
+        body: "Recipient access requires a confirmed email address, through Google or an emailed link. Without it, anyone could register a recipient's address and gain access."
       },
       {
-        title: "Log out means logged out",
-        body:
-          "The login cookie is signed but points to a session row. Logging out, changing a password or signing out other devices ends access at once, which a JWT alone can't do.",
+        title: "Revocable sessions",
+        body: "The signed cookie references a server-side session row. Logging out, changing a password or revoking a device takes effect immediately, which a stateless JWT cannot guarantee."
       },
       {
-        title: "Ask your documents, and only yours",
-        body:
-          "Owners can make a text, PDF or Word link searchable. Meaning and keyword search are merged, and the answer must cite the passages it used. The access rule sits inside the SQL query, so someone else's passage is never even a candidate.",
+        title: "Access control inside retrieval",
+        body: "Semantic and keyword results are fused, and every answer must cite its source passages. The access filter is part of the SQL query, so unauthorised passages are never retrieved."
       },
       {
-        title: "Postgres instead of three more services",
-        body:
-          "The same database holds the data, the vectors and the background job queue. Deleting a link removes its embeddings in the same transaction, and jobs survive a restart without running Redis.",
-      },
+        title: "PostgreSQL as the single datastore",
+        body: "Application data, vectors and the background job queue share one database. Deleting a link removes its embeddings in the same transaction, and jobs survive restarts without a separate queue service."
+      }
     ],
     findings: [
-      "Ten accounts racing for nine places: exactly nine get in, and the tenth leaves no trace in the database.",
-      "The same race with four tabs per person: each person either gets in on every tab or on none.",
-      "CI runs the backend tests against a real PostgreSQL server on every push.",
-      "Shared code is recognised and coloured in 21 languages.",
+      "With ten accounts competing for nine places, exactly nine succeed and the tenth leaves no record.",
+      "With four concurrent tabs per user, each user is admitted or refused consistently across all tabs.",
+      "CI runs the backend suite against a real PostgreSQL server on every push."
     ],
     limits: [
       "Files are limited to 10 MB and links to one month.",
-      "Files are not end-to-end encrypted; the server can read what it stores.",
-      "The free server sleeps when idle, so the first request can take about a minute.",
+      "Content is not end-to-end encrypted.",
+      "The free-tier server sleeps when idle, so the first request can take about a minute."
     ],
   },
   {
@@ -815,7 +846,7 @@ export const projects: Project[] = [
     color: "#d946ef",
     tags: ["ml", "nlp"],
     name: "NewsGauge",
-    tagline: "Fake-news classification, from a Transformer written from scratch to a calibrated, deployed model.",
+    tagline: "Fake news classification, from a Transformer encoder written in PyTorch to a calibrated, deployed model.",
     domain: "NLP · Applied ML",
     period: "Mar – Apr 2026",
     context: "Natural Language Processing, IIT Kharagpur · Prof. Saptarshi Ghosh",
@@ -829,10 +860,8 @@ export const projects: Project[] = [
       { value: "4", label: "models compared on one split" },
       { value: "3", label: "seeds per pretrained model" },
     ],
-    summary:
-      "TF-IDF, a BERT-style encoder I implemented from scratch, BERT-base and DistilBERT, all trained and tested on the same balanced Fakeddit sample, then the winner calibrated and deployed.",
-    problem:
-      "I wanted to know what each step up in model complexity actually buys on a small dataset, and to report it honestly rather than pick the run that looked best.",
+    summary: "NewsGauge compares TF-IDF, a BERT-style encoder implemented from scratch, BERT-base and DistilBERT on the same balanced Fakeddit split. The best model was calibrated and deployed.",
+    problem: "The objective was to quantify what each increase in model complexity contributes on a small dataset, and to report the comparison across seeds instead of selecting the best run.",
     flowTitle: "Experiment to deployment",
     flow: [
       { label: "Fakeddit sample", note: "5,000 balanced posts" },
@@ -844,20 +873,17 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "Write the encoder myself first",
-        body:
-          "Multi-head attention, masking, GELU, LayerNorm, residuals and [CLS] pooling, in PyTorch, with 42 unit tests checking the attention and masking logic.",
+        title: "Encoder implemented from first principles",
+        body: "Multi-head attention, masking, GELU, LayerNorm, residual connections and [CLS] pooling are written directly in PyTorch, with 42 unit tests covering attention and masking."
       },
       {
-        title: "Audit before extending",
-        body:
-          "Before extending the project I audited it end to end, and found two preprocessing modules had never been committed and that there was no validation split. I added a proper train / validation / test split, selected checkpoints on validation F1, and touched the test set once.",
+        title: "Corrected evaluation protocol",
+        body: "An audit of the initial version found two uncommitted preprocessing modules and no validation split. The project now uses separate train, validation and test sets, selects checkpoints on validation F1, and evaluates the test set once."
       },
       {
-        title: "Calibrate what users see",
-        body:
-          "The demo shows a confidence number, and fine-tuned Transformers tend to be overconfident, so confidence is temperature-scaled on validation logits.",
-      },
+        title: "Calibrated confidence",
+        body: "Fine-tuned Transformers tend to be overconfident. Because the demo displays a confidence value, it is temperature-scaled on validation logits."
+      }
     ],
     tables: [
       {
@@ -873,8 +899,8 @@ export const projects: Project[] = [
       },
     ],
     findings: [
-      "The from-scratch encoder tied the TF-IDF baseline. On 4,000 examples, a randomly initialised Transformer overfits; pretraining is what buys the 10-point jump.",
-      "Across three seeds, BERT-base (0.802 ± 0.010) and DistilBERT (0.804 ± 0.012) are statistically indistinguishable. DistilBERT reaches the same place with 40% fewer parameters.",
+      "The from-scratch encoder matched the TF-IDF baseline. With 4,000 training examples, pretraining accounts for the 10-point improvement.",
+      "Across three seeds, BERT-base (0.802 ± 0.010) and DistilBERT (0.804 ± 0.012) are statistically indistinguishable, while DistilBERT uses 40% fewer parameters."
     ],
   },
   {
@@ -882,7 +908,7 @@ export const projects: Project[] = [
     color: "#f97316",
     tags: ["ml", "cv"],
     name: "DermaSense",
-    tagline: "A 22-class skin condition classifier, evaluated like it might be trusted.",
+    tagline: "A 22-class skin condition classifier with calibration, robustness and explainability analysis.",
     domain: "Computer vision",
     period: "Jun – Jul 2026",
     context: "Self-initiated",
@@ -896,10 +922,8 @@ export const projects: Project[] = [
       { value: "90.4%", label: "top-3 accuracy" },
       { value: "6.7×", label: "class imbalance in 13,898 training images" },
     ],
-    summary:
-      "Features from ResNet50 and DenseNet121 are fused into a 3,072-dimensional vector and classified by an MLP. Around it: Grad-CAM, calibration, robustness and latency tests.",
-    problem:
-      "Accuracy alone says little for an imbalanced, 22-class medical-image problem. The work was mostly in evaluating it properly: per-class errors, whether confidence means anything, and how it behaves on degraded images.",
+    summary: "DermaSense fuses ResNet50 and DenseNet121 features into a 3,072-dimensional representation classified by an MLP. The evaluation covers Grad-CAM, calibration, robustness and latency.",
+    problem: "Overall accuracy is a weak measure for an imbalanced, 22-class medical imaging task. The evaluation therefore focuses on per-class performance, confidence calibration and behaviour on degraded images.",
     flowTitle: "Model and evaluation",
     flow: [
       { label: "Skin image" },
@@ -910,28 +934,28 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "Select on macro recall",
-        body:
-          "With 6.7× imbalance, accuracy rewards the big classes. The checkpoint was chosen on validation macro recall, and the test set was used only once, at the end.",
+        title: "Model selection on macro recall",
+        body: "With 6.7× class imbalance, accuracy favours the larger classes. Checkpoints were selected on validation macro recall, and the test set was evaluated once."
       },
       {
-        title: "Check the confidence",
-        body:
-          "Expected calibration error and reliability diagrams, with temperature fitted on validation data only. Robustness is tested against brightness, contrast, rotation, scale and JPEG compression.",
-      },
+        title: "Calibration and robustness testing",
+        body: "Calibration is assessed with expected calibration error and reliability diagrams, with temperature fitted on validation data. Robustness is tested against changes in brightness, contrast, rotation, scale and JPEG compression."
+      }
     ],
     findings: [
-      "75.55% top-1 accuracy, 72.37% macro-F1, 94.76% top-5 accuracy on the held-out test set.",
-      "PCA keeps 94.93% of the fused features' variance in 494 dimensions, which is useful for spotting out-of-distribution inputs.",
+      "75.55% top-1 accuracy, 72.37% macro-F1 and 94.76% top-5 accuracy on the held-out test set.",
+      "PCA retains 94.93% of feature variance in 494 dimensions, which supports out-of-distribution detection."
     ],
-    limits: ["Research and learning project only. Not clinically validated and not for medical decisions."],
+    limits: [
+      "A research project. Not clinically validated, and not intended for medical decisions."
+    ],
   },
   {
     slug: "synctext",
     color: "#14b8a6",
     tags: ["systems", "cpp"],
     name: "SyncText",
-    tagline: "A lock-free collaborative text editor in C++17, synchronised with CRDT merging over POSIX IPC.",
+    tagline: "A lock-free collaborative text editor in C++17 with CRDT-based merging over POSIX IPC.",
     domain: "Systems · Concurrency",
     period: "Oct – Nov 2025",
     context: "Computing Lab, IIT Kharagpur · Prof. Niloy Ganguly & Prof. Mainack Mondal",
@@ -943,38 +967,50 @@ export const projects: Project[] = [
       { value: "5-op", label: "batches broadcast per sync" },
       { value: "0", label: "locks on the update path (lock-free ring buffer)" },
     ],
-    summary:
-      "Several users edit their own copy of a document; edits are diffed, batched, broadcast through message queues and merged so that every replica converges to the same text.",
-    problem:
-      "Concurrent edits to the same line have to resolve the same way on every machine, without a central server and without blocking the editor.",
+    summary: "Each user edits a local replica. Changes are diffed, batched and broadcast through message queues, then merged so that all replicas converge to the same document.",
+    problem: "Concurrent edits to the same line must resolve identically on every replica, without a central server and without blocking the editor.",
     features: {
       groups: [
-        { title: "Editing", items: [
-          "Each user edits their own copy",
-          "Changes found by the smallest differing span per line",
-          "Edits sent in batches of five, with pending ones kept",
-        ] },
-        { title: "Communication", items: [
-          "Users discover each other through POSIX shared memory",
-          "Updates travel through message queues",
-          "A detached listener thread receives them",
-        ] },
-        { title: "Lock-free core", items: [
-          "Ring buffer passes updates between threads without locks",
-          "The editor never waits for the network side",
-          "Written in C++17",
-        ] },
-        { title: "Conflict resolution", items: [
-          "Detects edits that overlap on the same line",
-          "Merges chained updates",
-          "Latest timestamp wins, then the smaller user ID",
-        ] },
-        { title: "Testing", items: [
-          "Several clients editing at once",
-          "Overlapping and chained edits",
-          "Every replica checked for the same final text",
-        ] },
-      ],
+        {
+          title: "Editing",
+          items: [
+            "Independent replica per user",
+            "Minimal-span line and column diffing",
+            "Five-operation batching that preserves pending edits"
+          ]
+        },
+        {
+          title: "Communication",
+          items: [
+            "Peer discovery through POSIX shared memory",
+            "Update delivery through message queues",
+            "Dedicated listener thread"
+          ]
+        },
+        {
+          title: "Concurrency",
+          items: [
+            "Lock-free ring buffer between threads",
+            "Non-blocking local editing"
+          ]
+        },
+        {
+          title: "Conflict resolution",
+          items: [
+            "Column-level overlap detection",
+            "Chained-update merging",
+            "Last-writer-wins with deterministic user-ID ordering"
+          ]
+        },
+        {
+          title: "Validation",
+          items: [
+            "Multi-client stress tests",
+            "Overlapping and chained update scenarios",
+            "Replica convergence checks"
+          ]
+        }
+      ]
     },
     flowTitle: "Edit to convergence",
     flow: [
@@ -987,15 +1023,13 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "Smallest possible edits",
-        body:
-          "Replacing whole lines caused needless conflicts. Diffing to the smallest differing span per line turns most concurrent edits into non-overlapping ones.",
+        title: "Minimal-span diffs",
+        body: "Replacing whole lines creates unnecessary conflicts. Diffing to the smallest changed span makes most concurrent edits non-overlapping."
       },
       {
         title: "Deterministic conflict resolution",
-        body:
-          "Overlapping edits resolve by last-writer-wins on timestamp, ties broken by the smaller user id, so every replica makes the same choice independently.",
-      },
+        body: "Overlapping edits resolve by timestamp, with ties broken by the lower user ID, so each replica reaches the same result independently."
+      }
     ],
   },
   {
@@ -1003,7 +1037,7 @@ export const projects: Project[] = [
     color: "#84cc16",
     tags: ["systems", "c"],
     name: "MyTerm",
-    tagline: "A tabbed terminal emulator and shell for Linux, written in C on X11.",
+    tagline: "A tabbed terminal emulator and shell for Linux, written in C with X11, Cairo and Pango.",
     domain: "Systems · Linux",
     period: "Sep – Oct 2025",
     featured: false,
@@ -1014,9 +1048,8 @@ export const projects: Project[] = [
       { value: "UTF-8", label: "multiline input rendered with Pango" },
       { value: "Tabs", label: "each an independent shell" },
     ],
-    summary:
-      "A graphical terminal drawn directly with Xlib, Cairo and Pango, with its own shell: process execution, redirection, pipelines, job control and a multiWatch command that runs commands in parallel.",
-    problem: "I wanted to understand what actually happens between pressing Enter and seeing output: processes, file descriptors and the rendering loop.",
+    summary: "MyTerm combines a graphical terminal with its own shell, supporting process execution, redirection, pipelines, job control and parallel command monitoring.",
+    problem: "The project covers the full path from keystroke to rendered output: event handling, process creation, file descriptor management and text rendering.",
     flowTitle: "Keystroke to output",
     flow: [
       { label: "X11 event loop" },
@@ -1026,15 +1059,13 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "Real process plumbing",
-        body:
-          "Commands run through fork and execvp, with /bin/sh as a fallback for complex syntax. Redirection uses dup2, and pipelines wire N processes with N−1 pipes.",
+        title: "Native process management",
+        body: "Commands run through fork and execvp, with /bin/sh as a fallback for complex syntax. Redirection uses dup2, and an N-stage pipeline connects its processes with N−1 pipes."
       },
       {
-        title: "multiWatch",
-        body:
-          "Runs several commands in parallel and multiplexes their output with timestamps and command names, until Ctrl+C.",
-      },
+        title: "Parallel command monitoring",
+        body: "multiWatch runs several commands concurrently and multiplexes their output with timestamps and command names."
+      }
     ],
   },
 ];

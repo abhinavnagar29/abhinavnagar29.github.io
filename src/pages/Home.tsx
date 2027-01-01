@@ -11,10 +11,10 @@ import { certifications, coursework, education, experience, otherExperience, pri
 const tint = (c: string, pct = 14) => `color-mix(in oklab, ${c} ${pct}%, var(--panel))`;
 
 const facts = [
-  { slug: "flexql", value: "1.85M", unit: "rows/s", label: "insert throughput in FlexQL, my C++ SQL engine" },
-  { slug: "omnistream", value: "17×", unit: "faster", label: "p50 vector search after moving OmniStream to HNSW" },
-  { slug: "lazy-planner", value: "80", unit: "tests", label: "guarding every calendar write in Lazy Planner" },
-  { slug: "indiclens", value: "4,869", unit: "items", label: "from 31 sources in the Nov 2026 build of IndicLens, my thesis" },
+  { slug: "flexql", value: "1.85M", unit: "rows/s", label: "insert throughput in FlexQL, a C++17 SQL engine" },
+  { slug: "omnistream", value: "17×", unit: "faster", label: "p50 vector search in OmniStream with HNSW indexing" },
+  { slug: "kaven", value: "83%", unit: "success", label: "on 30 agent tasks in Kaven, up from 53% with the same model" },
+  { slug: "indiclens", value: "4,869", unit: "items", label: "in IndicLens, an LLM benchmark from 31 sources (Nov 2026 build)" },
 ];
 
 const skillColors = ["#f59e0b", "#14b8a6", "#8b5cf6", "#3b82f6", "#f43f5e", "#d946ef", "#0ea5e9", "#84cc16"];
@@ -49,7 +49,7 @@ function Hero() {
         <div className="float-slow absolute bottom-[-160px] left-1/3 h-[380px] w-[380px] rounded-full bg-[#5eead4] opacity-20 blur-[120px] [animation-delay:-6s] dark:opacity-10" />
       </div>
 
-      <div className="relative mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12">
+      <div className="relative mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-[1fr_1.06fr] lg:items-center lg:gap-8">
         <div>
           <Reveal onLoad>
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/80 py-1 pl-2 pr-3 text-[12px] text-muted shadow-sm backdrop-blur">
@@ -63,30 +63,30 @@ function Hero() {
 
           <Reveal onLoad delay={80}>
             <h1 id="hero-title" className="display mt-7 text-[2.9rem] leading-[0.98] text-ink sm:text-[3.6rem] lg:text-[4.1rem]">
-              Hi, I'm <br />Abhinav Nagar.
-              <span className="mt-3 block text-[0.54em] leading-[1.12] text-muted">
-                I build{" "}
+              Abhinav Nagar
+              <span className="mt-4 block text-[0.52em] leading-[1.18] text-muted">
+                Software engineer working on{" "}
                 <span className="mark text-ink" style={{ ["--c" as string]: "#f59e0b", animationDelay: "0.7s" }}>databases</span>,{" "}
-                <span className="mark text-ink" style={{ ["--c" as string]: "#8b5cf6", animationDelay: "0.95s" }}>backends</span> and{" "}
-                <span className="mark text-ink" style={{ ["--c" as string]: "#10b981", animationDelay: "1.2s" }}>ML systems</span>
-                <span className="italic-serif text-[1.08em] text-ink"> from the layer underneath.</span>
+                <span className="mark text-ink" style={{ ["--c" as string]: "#8b5cf6", animationDelay: "0.95s" }}>backend systems</span> and{" "}
+                <span className="mark text-ink" style={{ ["--c" as string]: "#10b981", animationDelay: "1.2s" }}>AI infrastructure</span>.
               </span>
             </h1>
           </Reveal>
 
           <Reveal onLoad delay={180}>
             <p className="mt-7 max-w-xl text-[16.5px] leading-relaxed text-muted">
-              M.Tech CSE at <span className="font-medium text-ink">IIT Kharagpur</span>, graduating 2027. I like the parts of a project
-              that have to be right: a write-ahead log that survives a crash, an agent that can't double-book your calendar, a one-time link that opens exactly once.
+              M.Tech in Computer Science at <span className="font-medium text-ink">IIT Kharagpur</span>, graduating in 2027. My work
+              focuses on correctness under failure and load: crash-safe storage, access control that holds under concurrency, and AI agents
+              that operate within enforced limits.
             </p>
           </Reveal>
 
-          <Reveal onLoad delay={260} className="mt-9 flex flex-wrap items-center gap-3">
+          <Reveal onLoad delay={260} className="mt-9 flex flex-wrap items-center gap-x-2 gap-y-3">
             <Link
               to="/#work"
               className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-bg shadow-[0_10px_24px_-12px_#16140f] transition-all hover:-translate-y-0.5 hover:bg-accent hover:text-white"
             >
-              See the work <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              View projects <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <a
               href={profile.resume}
@@ -113,7 +113,7 @@ function Hero() {
         </div>
 
         <Reveal onLoad delay={220}>
-          <Terminal autoplay height="h-[330px] sm:h-[446px]" />
+          <Terminal autoplay height="h-[360px] sm:h-[466px]" />
         </Reveal>
       </div>
 
@@ -153,7 +153,7 @@ function Work() {
         index="01"
         title="Selected work"
         color="#ff5a36"
-        kicker="Seven projects across AI agents, databases, backends, networking and research. Each opens into a full case study."
+        kicker="Seven case studies in AI agents, databases, backend systems, networking and research, each covering architecture, trade-offs and measured results."
       />
       <ol className="space-y-6 md:space-y-8">
         {featured.map((p, i) => (
@@ -167,7 +167,7 @@ function Work() {
           onClick={() => window.dispatchEvent(new Event("open-terminal"))}
           className="font-mono text-[12px] text-muted hover:text-ink"
         >
-          or query them all in the terminal ❯_
+          Query all projects in the terminal ❯_
         </button>
       </Reveal>
       <ul className="grid gap-4 sm:grid-cols-2">
@@ -257,8 +257,8 @@ function FeatureCard({ p, i }: { p: Project; i: number }) {
 function Approach() {
   const colors = ["#f59e0b", "#10b981", "#8b5cf6"];
   return (
-    <section id="approach" className="pt-28 md:pt-36" aria-label="How I work">
-      <SectionHead index="02" title="How I work" color="#10b981" kicker="Three habits that show up in every repository, with the projects that prove them." />
+    <section id="approach" className="pt-28 md:pt-36" aria-label="Engineering principles">
+      <SectionHead index="02" title="Engineering principles" color="#10b981" kicker="The standards applied across these projects, with examples of each." />
       <div className="grid gap-4 md:grid-cols-3">
         {principles.map((pr, i) => (
           <Reveal key={pr.title} delay={i * 90} className="card relative overflow-hidden rounded-2xl p-7">
@@ -281,7 +281,7 @@ function Approach() {
 function Skills() {
   return (
     <section id="skills" className="pt-28 md:pt-36" aria-label="Skills">
-      <SectionHead index="03" title="Toolbox" color="#8b5cf6" kicker="Only what I've used in a project and can talk through in an interview, with where I used it." />
+      <SectionHead index="03" title="Technical skills" color="#8b5cf6" kicker="Each area is listed with the projects in which it was applied." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((s, i) => (
           <Reveal key={s.group} delay={(i % 4) * 50} className="card flex flex-col rounded-2xl p-5">
@@ -332,7 +332,7 @@ function Experience() {
             ))}
           </ol>
 
-          <h3 className="label mb-1 mt-9">Also</h3>
+          <h3 className="label mb-1 mt-9">Additional experience</h3>
           <ul className="divide-y divide-line">
             {otherExperience.map((e) => (
               <li key={e.title} className="py-3.5">
@@ -424,13 +424,13 @@ function Contact() {
           <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[#ff5a36] opacity-40 blur-[90px]" aria-hidden="true" />
           <div className="pointer-events-none absolute -bottom-28 left-10 h-72 w-72 rounded-full bg-[#8b5cf6] opacity-40 blur-[90px]" aria-hidden="true" />
           <div className="relative">
-            <p className="font-mono text-[12px] text-[#82aaff]">❯ contact --now</p>
+            <p className="font-mono text-[12px] text-[#82aaff]">❯ contact</p>
             <h2 className="display mt-5 max-w-3xl text-4xl leading-[1.05] md:text-6xl">
-              Let's build something <span className="italic-serif text-[#ffcb6b]">that holds up.</span>
+              Available for full-time roles <span className="text-[#ffcb6b]">from 2027.</span>
             </h2>
             <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-[#bdb7c9]">
-              I'm looking for software engineering and ML engineering roles starting 2027, and I'm happy to go as deep into any
-              project here as you like.
+              Interested in software engineering and machine learning engineering positions. Further technical detail on any project is
+              available on request.
             </p>
             <p className="mt-3 text-[14px] text-[#bdb7c9]">Based in {profile.location}.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

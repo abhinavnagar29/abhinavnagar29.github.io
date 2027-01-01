@@ -109,7 +109,7 @@ export default function CaseStudy() {
             <Reveal>
               <p className="text-[17.5px] leading-relaxed text-ink/90">{p.summary}</p>
               <div className="mt-8 rounded-2xl border-l-4 p-6" style={{ borderColor: p.color, background: tint(8) }}>
-                <h3 className="label mb-2" style={{ color: strong }}>Why it was worth building</h3>
+                <h3 className="label mb-2" style={{ color: strong }}>Problem</h3>
                 <p className="text-[16px] leading-relaxed text-muted">{p.problem}</p>
               </div>
             </Reveal>
@@ -120,7 +120,7 @@ export default function CaseStudy() {
               <Reveal className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
                 <div>
                   <span className="font-mono text-[12px] font-semibold" style={{ color: p.color }}>{num()}</span>
-                  <h2 className="display mt-1 text-3xl text-ink">What it does</h2>
+                  <h2 className="display mt-1 text-3xl text-ink">Capabilities</h2>
                 </div>
                 {p.features.addedLabel && (
                   <p className="flex items-center gap-2 text-[13px] text-muted">
@@ -172,7 +172,7 @@ export default function CaseStudy() {
             </Reveal>
           </section>
 
-          <Block n={num()} title="Decisions & trade-offs" color={p.color}>
+          <Block n={num()} title="Design decisions" color={p.color}>
             <ol className="grid gap-4">
               {p.decisions.map((d, i) => (
                 <Reveal as="li" key={d.title} delay={i * 40} className="card rounded-2xl p-6">
@@ -241,7 +241,7 @@ export default function CaseStudy() {
           )}
 
           {p.limits && (
-            <Block n={num()} title="Limits, stated plainly" color={p.color}>
+            <Block n={num()} title="Limitations" color={p.color}>
               <Reveal as="ul" className="space-y-3">
                 {p.limits.map((l) => (
                   <li key={l} className="flex gap-3 rounded-xl border border-dashed border-line-2 px-4 py-3 text-[15px] leading-relaxed text-muted">

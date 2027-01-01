@@ -7,24 +7,24 @@ export const profile = {
   github: "https://github.com/abhinavnagar29",
   linkedin: "https://www.linkedin.com/in/abhinav-nagar-4426a7200",
   resume: "/Abhinav_Nagar_Resume.pdf",
-  available: "Open to SDE and ML engineering roles, 2027",
+  available: "Available for SDE and ML roles from 2027",
 };
 
 export const principles = [
   {
-    title: "Go one layer down",
+    title: "Understand the layer below",
     body:
-      "I'd rather write the storage layout, the gradient or the fork/exec myself once than treat it as a black box forever. FlexQL, the hand-written two-tower model in OmniStream and MyTerm all started from that.",
+      "Abstractions are easier to trust once their internals are understood. FlexQL implements its own storage and logging, Kaven its own sandbox and inference engine, and OmniStream its own retrieval model.",
   },
   {
-    title: "Make failure a state, not an accident",
+    title: "Design for failure",
     body:
-      "A calendar write that is PENDING, EXECUTING, EXECUTED or FAILED. A worker crash that XAUTOCLAIM recovers. A model that rolls itself back when nDCG drops. I like systems where the bad path is designed, not discovered.",
+      "Failure paths are specified up front, then tested. Crash recovery in FlexQL, consumer reclaim in OmniStream and explicit action states in Lazy Planner each have automated coverage.",
   },
   {
-    title: "Measure, then say only what holds",
+    title: "Report what the evidence supports",
     body:
-      "If two models are within one standard deviation, they are tied. If a metric is inflated by easy negatives, it gets a caveat. I'd rather publish a smaller number I can defend in an interview.",
+      "Results are published with baselines, confidence intervals and known limitations. Where a simpler method wins, as BM25 did over hybrid search in Kaven, the simpler method ships.",
   },
 ];
 
@@ -77,7 +77,7 @@ export const experience = [
     title: "Thesis researcher",
     org: "IIT Kharagpur · Advisor: Prof. Ritesh Sarkhel",
     body:
-      "Building IndicLens, an end-to-end benchmark for how well LLMs understand India: 4,869 items across nine cultural dimensions, a vLLM engine on a SLURM cluster, an LLM judge, bias scoring and a full statistics suite.",
+      "Designing and building IndicLens, a benchmark for the cultural alignment of LLMs in Indian contexts: 4,869 items across nine dimensions, distributed vLLM inference on SLURM, LLM-based judging, bias measurement and statistical analysis.",
     link: "/work/indiclens",
   },
 ];
@@ -94,13 +94,13 @@ export const otherExperience: { when: string; title: string; org: string; note?:
     when: "Aug – Nov 2026",
     title: "Teaching Assistant, Programming & Data Structures Lab (CS19003)",
     org: "IIT Kharagpur",
-    note: "Mentored 100+ students in coding practice, debugging, problem-solving and core data structures.",
+    note: "Mentored 100+ students in programming, debugging and core data structures.",
   },
   {
     when: "Jul 2022 – Jan 2023",
     title: "Technical Content Writer",
     org: "CoinGabbar",
-    note: "Freelance. Wrote articles and curated content on blockchain, Web3 and cryptocurrencies for readers of all levels.",
+    note: "Freelance. Authored technical articles on blockchain, Web3 and cryptocurrencies.",
   },
 ];
 

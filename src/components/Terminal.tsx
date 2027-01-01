@@ -20,29 +20,29 @@ const C = {
 const INTRO = "SELECT name, area, evidence FROM projects ORDER BY depth DESC;";
 
 const evidence: Record<string, string> = {
-  kaven: "agent 53% to 83%",
-  flexql: "1.85M rows/s insert",
-  omnistream: "17x faster p50 search",
-  "lazy-planner": "80 tests, 21 evals",
-  indiclens: "4,869 items, 9 dims",
-  simnet: "86% fewer upstream sends",
-  linkvault: "25 race, exactly 1 wins",
-  newsgauge: "81.1% F1, 3 seeds",
+  kaven: "53% → 83% task success",
+  flexql: "1.85M rows/s inserts",
+  omnistream: "17× faster p50 vector search",
+  "lazy-planner": "80 tests, 21 agent evals",
+  indiclens: "4,869 items, 9 dimensions",
+  simnet: "86% less upstream traffic",
+  linkvault: "1 of 25 concurrent opens",
+  newsgauge: "81.1% F1, 4 models",
   dermasense: "90.4% top-3 accuracy",
-  synctext: "lock-free CRDT sync",
-  myterm: "pipes, tabs, job control",
+  synctext: "lock-free CRDT merging",
+  myterm: "pipelines, job control",
 };
 
 const COLUMNS: Record<string, { w: string; get: (p: Project) => string }> = {
   name: { w: "7.2rem", get: (p) => p.name },
-  area: { w: "6.2rem", get: (p) => p.domain.split(" · ")[0] },
+  area: { w: "7.8rem", get: (p) => p.domain.split(" · ")[0] },
   evidence: { w: "1fr", get: (p) => evidence[p.slug] ?? "" },
   tags: { w: "1fr", get: (p) => p.tags.join(",") },
   period: { w: "8rem", get: (p) => p.period ?? "" },
   stack: { w: "1fr", get: (p) => p.stack.slice(0, 4).join(", ") },
 };
 
-const SUGGESTIONS = ["help", "ls", "SELECT * FROM projects WHERE tag = 'ml';", "open flexql", "whoami", "sudo hire abhinav"];
+const SUGGESTIONS = ["help", "ls", "SELECT * FROM projects WHERE tag = 'ml';", "open kaven", "skills", "contact"];
 
 const KEYWORDS = /\b(select|from|where|order|by|desc|asc|like|limit)\b/gi;
 
@@ -161,7 +161,7 @@ export default function Terminal({
       if (!m) {
         return (
           <span style={{ color: C.err }}>
-            syntax error. Try: <span style={{ color: C.text }}>SELECT name, tags FROM projects WHERE tag = 'systems';</span>
+            ERROR: syntax error. Example: <span style={{ color: C.text }}>SELECT name, tags FROM projects WHERE tag = 'systems';</span>
           </span>
         );
       }
@@ -227,13 +227,13 @@ export default function Terminal({
       }
       if (lower === "help" || lower === "?") {
         const cmds: [string, string][] = [
-          ["ls", "list every project"],
-          ["open <name>", "open a case study, e.g. open omnistream"],
+          ["ls", "list projects"],
+          ["open <name>", "open a case study, e.g. open kaven"],
           ["SELECT ... FROM projects", "query projects: WHERE tag = 'ml', name LIKE '%net%', LIMIT 3"],
-          ["whoami", "a short introduction"],
-          ["skills", "what I work with"],
-          ["contact", "how to reach me"],
-          ["resume", "download my résumé"],
+          ["whoami", "profile summary"],
+          ["skills", "technical skills"],
+          ["contact", "contact details"],
+          ["resume", "download résumé"],
           ["theme light|dark", "switch the site theme"],
           ["clear", "clear the screen"],
         ];
@@ -268,7 +268,7 @@ export default function Terminal({
           push(<p style={{ color: C.ok }}>opening {p.name}…</p>);
           setTimeout(() => go(p.slug), 280);
         } else {
-          push(<p style={{ color: C.err }}>no such project: {open[1]}. Type ls to see them all.</p>);
+          push(<p style={{ color: C.err }}>project not found: {open[1]}. Run ls to list projects.</p>);
         }
         return;
       }
@@ -276,7 +276,7 @@ export default function Terminal({
         push(
           <div className="my-1 space-y-0.5">
             <p style={{ color: C.text }}>Abhinav Nagar · M.Tech CSE, IIT Kharagpur (2027)</p>
-            <p style={{ color: C.dim }}>Software engineer: databases, backend systems, applied ML.</p>
+            <p style={{ color: C.dim }}>Software engineer: databases, backend systems, AI infrastructure.</p>
             <p style={{ color: C.dim }}>Thesis: IndicLens, cultural alignment of LLMs.</p>
           </div>,
         );
@@ -328,17 +328,6 @@ export default function Terminal({
         push(<p style={{ color: C.ok }}>downloading Abhinav_Nagar_Resume.pdf…</p>);
         return;
       }
-      if (lower.startsWith("sudo hire")) {
-        push(
-          <div className="my-1 space-y-0.5">
-            <p style={{ color: C.warn }}>[sudo] permission granted.</p>
-            <p style={{ color: C.text }}>
-              Great choice. Start here: <a className="underline" style={{ color: C.str }} href={`mailto:${profile.email}`}>{profile.email}</a>
-            </p>
-          </div>,
-        );
-        return;
-      }
       const th = lower.match(/^theme(?:\s+(light|dark))?$/);
       if (th) {
         const next = (th[1] as "light" | "dark") ?? (getTheme() === "dark" ? "light" : "dark");
@@ -351,12 +340,8 @@ export default function Terminal({
         return;
       }
       if (lower === "exit" || lower === "quit" || lower === ".quit") {
-        push(<p style={{ color: C.dim }}>there's no escape, but you can press Esc.</p>);
+        push(<p style={{ color: C.dim }}>session closed</p>);
         onNavigate?.();
-        return;
-      }
-      if (lower.startsWith("rm ")) {
-        push(<p style={{ color: C.err }}>rm: refusing to delete a portfolio. Nice try.</p>);
         return;
       }
       push(
@@ -374,7 +359,7 @@ export default function Terminal({
       if (!started.current) {
         started.current = true;
         if (autoplay) run(INTRO);
-        else push(<p style={{ color: C.dim }}>Type <span style={{ color: C.warn }}>help</span> to see what this terminal can do.</p>);
+        else push(<p style={{ color: C.dim }}>Type <span style={{ color: C.warn }}>help</span> for available commands.</p>);
       }
       return;
     }
@@ -447,7 +432,7 @@ export default function Terminal({
 
         <div
           ref={bodyRef}
-          className={`${height} overflow-y-auto px-4 pb-3 pt-3 font-mono text-[12px] leading-[1.65] md:text-[12.5px] [scrollbar-color:#3a3946_transparent] [scrollbar-width:thin]`}
+          className={`${height} overflow-y-auto px-4 pb-3 pt-3 font-mono text-[12.5px] leading-[1.7] md:text-[13px] [scrollbar-color:#3a3946_transparent] [scrollbar-width:thin]`}
           style={{ color: C.text }}
           onClick={() => {
             if (typing) return setTyped(-1); // skip the intro
