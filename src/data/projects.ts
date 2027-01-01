@@ -47,6 +47,136 @@ const GH = "https://github.com/abhinavnagar29";
 
 export const projects: Project[] = [
   {
+    slug: "kaven",
+    color: "#6366f1",
+    tags: ["ai", "agents", "systems", "security", "cpp", "llm"],
+    name: "Kaven",
+    tagline: "A personal AI that runs on my own laptop, with the agent loop, sandbox, evals and inference engine written by hand.",
+    domain: "AI agents · Systems",
+    period: "Dec 2026 – present",
+    context: "Self-initiated",
+    featured: true,
+    stack: ["Python", "C", "C++", "FastAPI", "PostgreSQL", "llama.cpp", "Landlock", "seccomp", "AVX2", "Docker", "GitHub Actions"],
+    github: `${GH}/kaven`,
+    metrics: [
+      { value: "53 → 83%", label: "of 30 agent tasks solved, by fixing the loop and not the model" },
+      { value: "5 ms", label: "to start the C sandbox that runs the code it writes" },
+      { value: "13.7", label: "tokens/s from my C++ engine on a CPU; llama.cpp gave 12.6" },
+    ],
+    summary:
+      "Kaven answers from my own records, fixes code, runs projects, works the computer and the browser, plans trips and does research, using a 4-billion-parameter model on a 4 GB graphics card. The parts most projects import are written here: the agent loop, the sandbox, the evaluation, the model gateway, the search, and an inference engine in C++.",
+    problem:
+      "A small local model makes mistakes, and an assistant with access to files, a terminal and a browser can turn one mistake into real damage. So the work was around the model: a loop that catches its errors, a sandbox that contains them, and tests that show whether a change really helped.",
+    features: {
+      groups: [
+        { title: "Code", items: [
+          "Finds and fixes bugs on a copy of the project",
+          "Proves the fix with tests, then waits for one click",
+          "Explains a project with checked line numbers, and works out how to run it",
+        ] },
+        { title: "Computer and browser", items: [
+          "Installs apps, changes settings, finds and edits files, on Ubuntu and Windows",
+          "Uses a real browser: sees the page, clicks, types, follows tabs",
+          "Asks before anything is sent, and stops at payment",
+        ] },
+        { title: "Research and travel", items: [
+          "Opens and reads pages, cites them, and counts independent sources",
+          "Removes numbers and prices that no page supports",
+          "Plans trips from real map data, with saved trips that work on GPS alone",
+        ] },
+        { title: "Memory and private data", items: [
+          "BM25 recall, written from scratch, that forgives typos",
+          "Optional semantic search, merged by reciprocal rank fusion",
+          "Documents and logins in an AES-256-GCM vault that no model ever sees",
+        ] },
+        { title: "Model gateway", items: [
+          "One entry point for llama.cpp, Ollama, my C++ engine and Groq",
+          "Falls back when a model is down, with circuit breakers",
+          "Logs time to first token, tokens and cost for every attempt",
+        ] },
+        { title: "Evaluation", items: [
+          "38 tasks marked by hidden tests, 8 of them never used for tuning",
+          "Every prompt, tool call and result is recorded",
+          "28 recorded runs must replay exactly in CI, with no model needed",
+        ] },
+      ],
+    },
+    flowTitle: "One job, from request to result",
+    flow: [
+      { label: "Request", parts: ["control centre", "phone page"] },
+      { label: "Router", note: "mends typos, picks a path", parts: ["answer", "research", "agent job"] },
+      { label: "Agent loop", note: "shown 7–14 of 41 tools", parts: ["one step at a time", "test after every edit"] },
+      { label: "Gateway", parts: ["local model first", "fallback", "circuit breakers"] },
+      { label: "Sandbox", note: "570 lines of C", parts: ["namespaces", "Landlock · seccomp", "cgroups"] },
+      { label: "Approval + record", parts: ["one click to apply", "replayable trace"] },
+    ],
+    decisions: [
+      {
+        title: "Fix the loop before the model",
+        body:
+          "Reading the recorded failures showed most were the loop's fault. Now it runs the test after every edit, refuses a version that already failed, and can't finish until a command has succeeded. Same model, same 30 tasks: 16 solved became 25, with 9 fixed and none broken (p = 0.004).",
+      },
+      {
+        title: "A sandbox in C, or no run at all",
+        body:
+          "Code the model writes gets a private copy in memory, no network and no view of my files. Namespaces, Landlock, seccomp and cgroups are stacked, so a hole in one is not a way out. 76 tests run attacks and ordinary programs against it. If isolation isn't available, the code doesn't run.",
+      },
+      {
+        title: "Private data closes the way out",
+        body:
+          "A web page can hide instructions in its text and fool a model. So once a job has read private data, every tool that could send data out is switched off for that job. The rule is in code and doesn't depend on the model behaving.",
+      },
+      {
+        title: "An inference engine to see inside",
+        body:
+          "About 900 lines of C++ take a Qwen3 file to text: GGUF reader, tokenizer, attention, KV cache and AVX2 kernels for 4-bit weights. It splits 89,682 tokens exactly as llama.cpp does. Writing one token reads all 2.3 GB of weights, so memory speed is the limit, not arithmetic.",
+      },
+      {
+        title: "Never switch models mid-answer",
+        body:
+          "The gateway can change models before the first word, never after, because that would join two different answers. With the main model down, 200 of 200 requests were still answered.",
+      },
+      {
+        title: "Measured, then left off",
+        body:
+          "Semantic search sounded like an upgrade. On 3,000 documents it put the right one first 65.3% of the time against 68.2% for keywords, and was far slower. It stays optional, for questions whose words differ from the note.",
+      },
+    ],
+    tables: [
+      {
+        caption: "Agent tasks solved, marked by hidden tests",
+        head: ["", "Code (20)", "Everyday (10)", "Fresh code (8)"],
+        rows: [
+          ["Before, fine-tuned 4B", "12", "4", "not yet written"],
+          ["Now, fine-tuned 4B", "16", "9", "6"],
+          ["Now, base Qwen3.5-4B", "15", "9", "6"],
+        ],
+        source: "evals/agent/results, one run per task",
+      },
+      {
+        caption: "My C++ engine and llama.cpp, Qwen3 4B, CPU only",
+        head: ["", "My engine", "llama.cpp"],
+        rows: [
+          ["Writing", "13.7 tokens/s", "12.6 tokens/s"],
+          ["Reading a prompt", "22 tokens/s", "50 tokens/s"],
+          ["Average distance from the exact score", "0.136", "0.151"],
+        ],
+        source: "engine/README.md. Measured while other work was running, so close rather than a ranking.",
+      },
+    ],
+    findings: [
+      "On the eight fresh tasks, run five times each, it solves 5.4 on average (27 of 40 runs, 95% interval 52% to 80%). That is the fairer number, because those tasks were never used for tuning.",
+      "On 84,577 real documents, correcting typos puts the right result first 38.3% of the time instead of 29.5%.",
+      "Fine-tuning made no measurable difference to task success (p = 1.0). Fixing the loop did.",
+      "789 tests, and every design choice has a written decision record.",
+    ],
+    limits: [
+      "The sandbox needs Linux. On Windows the agent asks before it runs code.",
+      "Two of the eight fresh tasks are never solved.",
+      "The sandbox can't protect against a bug in the Linux kernel itself.",
+    ],
+  },
+  {
     slug: "flexql",
     color: "#f59e0b",
     tags: ["systems", "databases", "cpp"],

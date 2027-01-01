@@ -36,8 +36,8 @@ export const skills: { group: string; items: string[]; evidence: string }[] = [
   },
   {
     group: "Systems",
-    items: ["Socket programming", "Multithreading", "POSIX IPC", "Lock-free structures", "CRDTs", "Linux"],
-    evidence: "FlexQL · SyncText · MyTerm",
+    items: ["Socket programming", "Multithreading", "POSIX IPC", "Lock-free structures", "CRDTs", "Linux", "Sandboxing"],
+    evidence: "FlexQL · SyncText · MyTerm · Kaven",
   },
   {
     group: "Databases",
@@ -56,8 +56,8 @@ export const skills: { group: string; items: string[]; evidence: string }[] = [
   },
   {
     group: "LLM engineering",
-    items: ["vLLM", "LangGraph", "LLM evaluation", "LLM-as-judge", "RAG", "Paired bootstrap"],
-    evidence: "IndicLens · Lazy Planner · LinkVault",
+    items: ["Agent loops", "vLLM", "llama.cpp", "LangGraph", "LLM evaluation", "LLM-as-judge", "RAG", "Paired bootstrap"],
+    evidence: "Kaven · IndicLens · Lazy Planner · LinkVault",
   },
   {
     group: "Networking",

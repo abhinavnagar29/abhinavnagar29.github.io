@@ -273,7 +273,38 @@ function MyTerm({ c }: { c: string }) {
   );
 }
 
+function Kaven({ c }: { c: string }) {
+  // The agent loop, running inside the sandbox's stacked walls.
+  const steps = [
+    { t: "think", a: -90 },
+    { t: "act", a: 0 },
+    { t: "test", a: 90 },
+    { t: "record", a: 180 },
+  ];
+  const at = (a: number, r: number) => [200 + r * 1.35 * Math.cos((a * Math.PI) / 180), 130 + r * Math.sin((a * Math.PI) / 180)];
+  return (
+    <>
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x={34 + i * 13} y={18 + i * 11} width={332 - i * 26} height={224 - i * 22} rx={20 - i * 4} fill="none" stroke={c} strokeWidth={1.5} strokeDasharray={i === 1 ? "5 5" : undefined} opacity={0.22 + i * 0.16} />
+      ))}
+      <ellipse cx={200} cy={130} rx={56 * 1.35} ry={56} fill="none" stroke={c} strokeWidth={2} strokeDasharray="4 6" opacity={0.6} />
+      {steps.map((s) => {
+        const [x, y] = at(s.a, 56);
+        return (
+          <g key={s.t}>
+            <rect x={x - 29} y={y - 12} width={58} height={24} rx={12} fill={c} />
+            <text x={x} y={y + 4} textAnchor="middle" fontFamily={mono} fontSize={10.5} fontWeight={700} fill="#fff">{s.t}</text>
+          </g>
+        );
+      })}
+      <text className="art-pulse" x={200} y={127} textAnchor="middle" fontFamily={mono} fontSize={17} fontWeight={700} fill={c}>83%</text>
+      <text x={200} y={142} textAnchor="middle" fontFamily={mono} fontSize={9} fill={c} opacity={0.85}>was 53%</text>
+    </>
+  );
+}
+
 const ARTS: Record<string, (p: { c: string }) => React.ReactElement> = {
+  kaven: Kaven,
   flexql: FlexQL,
   omnistream: OmniStream,
   "lazy-planner": LazyPlanner,

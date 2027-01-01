@@ -113,7 +113,7 @@ function Hero() {
         </div>
 
         <Reveal onLoad delay={220}>
-          <Terminal autoplay />
+          <Terminal autoplay height="h-[330px] sm:h-[446px]" />
         </Reveal>
       </div>
 
@@ -153,7 +153,7 @@ function Work() {
         index="01"
         title="Selected work"
         color="#ff5a36"
-        kicker="Six projects across databases, backends, agents, networking and research. Each opens into a full case study."
+        kicker="Seven projects across AI agents, databases, backends, networking and research. Each opens into a full case study."
       />
       <ol className="space-y-6 md:space-y-8">
         {featured.map((p, i) => (

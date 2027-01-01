@@ -6,6 +6,8 @@ export const LINKEDIN = 'https://www.linkedin.com/in/abhinav-nagar-4426a7200';
 export const projects = [
     { name: 'FlexQL', slug: 'flexql', repo: 'FlexQL', built: 'Feb to Mar 2026', tools: 'C++17, POSIX sockets, write-ahead log',
         what: 'A SQL database engine with its own wire protocol and write-ahead log. You are using it now.', result: '1.85 million rows inserted per second' },
+    { name: 'Kaven', slug: 'kaven', repo: 'kaven', built: 'Dec 2026 to now', tools: 'Python, C, C++, FastAPI, PostgreSQL, llama.cpp',
+        what: 'A personal AI on my own laptop, with its own agent loop, sandbox and inference engine.', result: 'agent went from 53% to 83% of tasks solved' },
     { name: 'OmniStream', slug: 'omnistream', repo: 'OmniStream', built: 'Apr to May 2026', tools: 'Node.js, PostgreSQL, pgvector, Redis Streams, LightGBM',
         what: 'A recommender across five kinds of content. It retrains itself, and rolls back if the new model ranks worse.', result: 'vector search made 17x faster' },
     { name: 'LinkVault', slug: 'linkvault', repo: 'Linkvault', built: 'Jan to Feb 2026, version 2 in Dec 2026', tools: 'React, Node.js, PostgreSQL, Google OAuth', live: 'https://linkvault-alpha.vercel.app',
@@ -41,6 +43,7 @@ export const can = [
 
 const history = [
     ['Jan 2027', 'Teaching assistant for Agentic AI at IIT Kharagpur, starting'],
+    ['Dec 2026 to now', 'Kaven'],
     ['Dec 2026', 'LinkVault version 2 goes live'],
     ['Aug to Nov 2026', 'Teaching assistant, Programming and Data Structures Lab, 100+ students'],
     ['Jun to Jul 2026', 'DermaSense'],

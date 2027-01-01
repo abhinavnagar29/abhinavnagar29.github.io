@@ -20,6 +20,7 @@ const C = {
 const INTRO = "SELECT name, area, evidence FROM projects ORDER BY depth DESC;";
 
 const evidence: Record<string, string> = {
+  kaven: "agent 53% to 83%",
   flexql: "1.85M rows/s insert",
   omnistream: "17x faster p50 search",
   "lazy-planner": "80 tests, 21 evals",
