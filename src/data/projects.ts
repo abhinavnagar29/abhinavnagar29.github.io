@@ -133,7 +133,7 @@ export const projects: Project[] = [
       },
       {
         title: "Mandatory isolation for generated code",
-        body: "Model-written code runs in a 570-line C sandbox that layers namespaces, Landlock, seccomp and cgroups, with no network and no access to user files. It starts in about 5 ms and is covered by 76 attack and compatibility tests. If isolation is unavailable, execution is refused."
+        body: "Model-written code runs in a 570-line C sandbox that layers namespaces, Landlock, seccomp and cgroups, with no network and no access to user files. It starts in about 5 ms and is covered by 76 attack and compatibility tests. On Linux, code is never run without that isolation."
       },
       {
         title: "Data-flow control against prompt injection",
